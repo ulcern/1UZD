@@ -44,33 +44,11 @@ float Rask_mediana(vector <int> paz);
 int main()
 {
     vector <Studentas> Grupe;
-    /* Senoji versija (Kodas4): studentu skaicius buvo klausiamas is anksto.
-    cout<<"Kiek yra studentu grupeje? ";
-    int m;
-    while(!(cin>>m)||m<0){
-        cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu, nemazesni uz 0). Prasau bandykite dar karta. Kiek studentu yra grupeje? ";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(),'\n');
-    }
-    for(auto z=0; z<m; z++){
-        int rasyti_paz_ranka_generuoti;
-        cout<<"Pazymius ivesti pats (1) ar sugeneruoti (2)? ";
-        while(!(cin>>rasyti_paz_ranka_generuoti)||(rasyti_paz_ranka_generuoti!=1&&rasyti_paz_ranka_generuoti!=2)){
-            cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1 arba 2). Prasau bandykite dar karta: ";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(),'\n');
-        }
-        if(rasyti_paz_ranka_generuoti==1)
-            Grupe.push_back(Stud_iv());
-        else
-            Grupe.push_back(Stud_iv_atsitiktinai());
-    }
-    */
     int meniu;
     while(true){
         cout<<endl<<"MENIU (ivesta studentu: "<<Grupe.size()<<")"<<endl;
         cout<<"1 - ivesti studenta (pazymius rasyti ranka)"<<endl;
-        cout<<"2 - ivesti studenta (pazymius sugeneruoti kompiuteriu)"<<endl;
+        cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
         cout<<"3 - baigti ir parodyti rezultatus"<<endl;
         cout<<"Pasirinkimas: ";
         while(!(cin>>meniu)||meniu<1||meniu>3){
@@ -144,24 +122,6 @@ Studentas Stud_iv(){
     cout<<"Iveskite studento duomenis: "<<endl;
     cout<<"Vardas: "; cin>>Pirmas.vardas;
     cout<<"Pavarde: "; cin>>Pirmas.pavarde;
-    /* Senoji versija (Kodas2): pazymiu skaicius buvo klausiamas is anksto.
-    cout<<"Kiek pazymiu turi "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": ";
-    while(!(cin>>n)||n<0){
-        cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu, nemazesni uz 0). Prasau bandykite dar karta. Kiek studentu grupeje? "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": ";;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-    for(int a=0; a<n; a++){
-        cout<<"Pazymys nr. "<<a+1<<": ";
-        while(!(cin>>laikinas_paz)||laikinas_paz<1||laikinas_paz>10){
-            cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10). Pazymys nr. "<<a+1<<": ";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        };
-        Pirmas.paz.push_back(laikinas_paz);
-        sum+=laikinas_paz;
-    }
-    */
     cout<<"IVeskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" namu darbu pazymius (1-10). Noredami baigti juos vesti, iveskite 0."<<endl;
     while(true){ //pažymių sk. iš anksto idk rašom, kol įves 0
         cout<<"Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
