@@ -1,10 +1,12 @@
+//PALYGINIMO DALIS ČIA JEIGU PRAŠYS NEBŪTINA ŽIŪRĖTI AČIŪ
+
 //Kodas rašytas su Visual Studio Code programa.
 //Lietuvių kalba naudojama tik komentarams, nes nenoriu, kad netyčia kodas užlūžtų.
 
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas3.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas2.cpp -o studentai.exe; .\studentai.exe
 
 #include <iostream>
 #include <string>
@@ -106,6 +108,26 @@ Studentas Stud_iv(){
     cout<<"Iveskite studento duomenis: "<<endl;
     cout<<"Vardas: "; cin>>Pirmas.vardas;
     cout<<"Pavarde: "; cin>>Pirmas.pavarde;
+    /* Senoji versija (Kodas2): pazymiu skaicius buvo klausiamas is anksto.
+    cout<<"Kiek pazymiu turi "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": ";
+    while(!(cin>>n)||n<0){
+        cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu, nemazesni uz 0). Prasau bandykite dar karta. Kiek studentu grupeje? "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": ";;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    for(int a=0; a<n; a++){
+        cout<<"Pazymys nr. "<<a+1<<": ";
+        while(!(cin>>laikinas_paz)||laikinas_paz<1||laikinas_paz>10){
+            cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10). Pazymys nr. "<<a+1<<": ";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        };
+        Pirmas.paz.push_back(laikinas_paz);
+        sum+=laikinas_paz;
+    }
+    */
+
+    //Nauja versija (Kodas3): pažymių skaičius nežinomas iš anksto, todėl vartotojas įveda tol, kol įveda 0.
     cout<<"IVeskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" namu darbu pazymius (1-10). Noredami baigti juos vesti, iveskite 0."<<endl;
     while(true){ //pažymių sk. iš anksto idk rašom, kol įves 0
         cout<<"Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
