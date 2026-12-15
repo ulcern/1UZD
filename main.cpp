@@ -4,9 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas10.cpp -o studentai.exe; .\studentai.exe
-
-//Čia Kodas10 dirbu su result output.
+//g++ -std=c++17 -Wall Kodas11.cpp -o studentai.exe; .\studentai.exe
 
 #include <iostream>
 #include <string>
@@ -47,6 +45,7 @@ void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi iš failo
 float Rask_mediana(vector <int> paz);
 bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
 bool Pagal_pavarde(const Studentas &a, const Studentas &b); //rikiavimui pagal pavardę
+void Rasyti_faila(const vector <Studentas> &Grupe, string spr); //rezultatai irasomi i rezultatai.txt
 
 int main()
 {
@@ -87,7 +86,7 @@ int main()
     int rikiuoti;
     cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3)? ";
     while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>3){
-        cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
+        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
@@ -95,7 +94,7 @@ int main()
         sort(Grupe.begin(), Grupe.end(), Pagal_varda);
     else if(rikiuoti==2)
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
-    //3 - nerikiuojam, studentai lieka tokia tvarka, kokia buvo ivesti
+    //3 reiškia nerikiuojam, todėl studentai lieka tokia tvarka, kokia buvo įvesti
     if(spr=="vidurki"){
         cout<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
         for(int i=0; i<50; i++){
@@ -123,6 +122,7 @@ int main()
             cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana;
         cout<<endl;
     }
+    Rasyti_faila(Grupe, spr); //tie patys rezultatai irasomi ir i faila
     return 0;
 }
 
@@ -240,7 +240,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     std::ifstream F;
     //Jei failo nėra randam dar kartą arba grįžtam į meniu.
     while(true){
-        cout<<"Iveskite failo varda (pvz. kursiokai.txt): ";
+        cout<<"Iveskite failo varda (pvz.: kursiokai.txt studentai100000.txt, studentai10000.txt, studentai1000000.txt): ";
         cin>>failo_vardas;
         F.open(failo_vardas);
         if(F)
@@ -280,7 +280,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
             cout<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": nera pazymiu, studentas praleistas."<<endl;
             continue;
         }
-        //paskutinis skaicius eiluteje yra egzaminas, o likę nd
+        //paskutinis sk. eiluteje yra egzaminas, o likę nd
         Pirmas.egz=Pirmas.paz.back();
         Pirmas.paz.pop_back();
         int n=Pirmas.paz.size(), sum=0;
@@ -299,4 +299,42 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     }
     F.close();
     cout<<"Is failo nuskaityta studentu: "<<nuskaityta<<endl;
+}
+
+//Rezultatai įkeliami į failą rezultatai.txt (tokia pat lentelė kaip ekrane).
+void Rasyti_faila(const vector <Studentas> &Grupe, string spr){
+    std::ofstream R("rezultatai.txt");
+    if(!R){
+        cout<<"Nepavyko sukurti failo rezultatai.txt"<<endl;
+        return;
+    }
+    if(spr=="vidurki"){
+        R<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
+        for(int i=0; i<58; i++){
+            R<<"-";
+        }
+    }
+    else if(spr=="mediana"){
+        R<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
+        for(int i=0; i<58; i++){
+            R<<"-";
+        }
+    }
+    else{ //abu
+        R<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
+        for(int i=0; i<76; i++){
+            R<<"-";
+        }
+    }
+    R<<endl;
+    for(auto Past:Grupe){
+        R<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
+        if(spr=="vidurki"||spr=="abu")
+            R<<setw(20)<<left<<fixed<<setprecision(2)<<Past.galutinis;
+        if(spr=="mediana"||spr=="abu")
+            R<<setw(20)<<left<<fixed<<setprecision(2)<<Past.mediana;
+        R<<endl;
+    }
+    R.close();
+    cout<<"Rezultatai irasyti i faila rezultatai.txt"<<endl;
 }
