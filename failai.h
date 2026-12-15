@@ -5,9 +5,8 @@
 #include "skaiciavimai.h" //Skaiciuoti_galutini, Rikiuoti, Padalinti
 
 void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
-Laikai Testuoti_faila(int kiekis, int rikiuoti); //vieno failo testas: skaitymas, rikiavimas, dalijimas, 2 failai (kiekvienas žingsnis matuojamas)
 
-//v0.3: template: studentai pridedami į vector arba list (push_back turi abu konteineriai).
+//v0.3: šablonas - studentai pridedami į vector arba list (push_back turi abu konteineriai).
 template <typename Konteineris>
 void Skaityti_faila(Konteineris &Grupe){
     string failo_vardas;
@@ -102,7 +101,7 @@ void Skaityti_sugeneruota(string failo_vardas, Konteineris &Grupe){
 //Ta pati funkcija naudojama rezultatai.txt, vargsiukai<kiekis>.txt ir kietiakiai<kiekis>.txt failams.
 template <typename Konteineris>
 void Rasyti_faila(const Konteineris &Grupe, string spr, string failo_vardas){
-    //Kaip pirma daryti: visa lentelė pirma surašoma į buferį (atmintyje), o į failą įrašoma vienu kartu.
+    //Kaip pernai: visa lentelė pirma surašoma į buferį (atmintyje), o į failą įrašoma vienu kartu.
     //Taip failas neliečiamas po kiekvienos eilutės, todėl dideli failai įrašomi daug greičiau.
     std::stringstream B;
     if(spr=="vidurki"){
@@ -140,4 +139,57 @@ void Rasyti_faila(const Konteineris &Grupe, string spr, string failo_vardas){
     R<<B.str(); //visas buferis į failą vienu kartu
     R.close();
     cout<<"Rezultatai irasyti i faila "<<failo_vardas<<endl;
+}
+
+//Vieno sugeneruoto failo testas (kaip pernai skaitymas_is_genruoto_failo + studentu_rusiavimas):
+//nuskaitom, surikiuojam, padalinam ir išvedam į vargsiukai<kiekis>.txt ir kietiakiai<kiekis>.txt.
+//Kiekvienas žingsnis matuojamas atskirai, laikai grąžinami struktūroje Laikai.
+//Jei failo nėra, grąžinami nuliai (L.skaitymas==0).
+//v0.3: šablonas - Konteineris yra vector<Studentas> arba list<Studentas>.
+//Kviečiama taip: Testuoti_faila<vector <Studentas>>(kiekis, rikiuoti), nes tipo iš argumentų nustatyti negalima.
+template <typename Konteineris>
+Laikai Testuoti_faila(int kiekis, int rikiuoti){
+    using namespace std::chrono;
+    Laikai L;
+    string failo_vardas="studentai"+std::to_string(kiekis)+".txt";
+    string k=std::to_string(kiekis);
+    Konteineris Grupe, vargsiukai, kietiakiai;
+
+    //1. duomenų nuskaitymas iš failo
+    auto pradzia=high_resolution_clock::now();
+    Skaityti_sugeneruota(failo_vardas, Grupe);
+    double skaitymas=duration<double>(high_resolution_clock::now()-pradzia).count();
+    if(Grupe.empty())
+        return L; //failo nėra, todėl ir laikų nėra
+    L.skaitymas=skaitymas;
+    cout<<endl<<"Failo is "<<kiekis<<" irasu nuskaitymo laikas: "<<fixed<<setprecision(6)<<L.skaitymas<<" s"<<endl;
+    cout<<"Duomenys nuskaityti is failo. Rastas studentu skaicius: "<<Grupe.size()<<endl;
+
+    //2. rikiavimas pagal naudotojo pasirinktą parametrą (3 - nerikiuojam)
+    pradzia=high_resolution_clock::now();
+    Rikiuoti(Grupe, rikiuoti);
+    L.rikiavimas=duration<double>(high_resolution_clock::now()-pradzia).count();
+    cout<<kiekis<<" irasu rikiavimo laikas: "<<fixed<<setprecision(6)<<L.rikiavimas<<" s"<<endl;
+
+    //3. studentų dalijimas į dvi grupes
+    pradzia=high_resolution_clock::now();
+    Padalinti(Grupe, vargsiukai, kietiakiai);
+    L.dalijimas=duration<double>(high_resolution_clock::now()-pradzia).count();
+    cout<<kiekis<<" irasu dalijimo i dvi grupes laikas: "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
+
+    //4. vargsiukų išvedimas į failą
+    pradzia=high_resolution_clock::now();
+    Rasyti_faila(vargsiukai, "vidurki", "vargsiukai"+k+".txt");
+    L.vargsiukai=duration<double>(high_resolution_clock::now()-pradzia).count();
+    cout<<kiekis<<" irasu irasymo i vargsiuku faila laikas: "<<fixed<<setprecision(6)<<L.vargsiukai<<" s"<<endl;
+
+    //5. kietiakių išvedimas į failą
+    pradzia=high_resolution_clock::now();
+    Rasyti_faila(kietiakiai, "vidurki", "kietiakiai"+k+".txt");
+    L.kietiakiai=duration<double>(high_resolution_clock::now()-pradzia).count();
+    cout<<kiekis<<" irasu irasymo i kietiaku faila laikas: "<<fixed<<setprecision(6)<<L.kietiakiai<<" s"<<endl;
+
+    cout<<"Vargsiukai (<5.0): "<<vargsiukai.size()<<", kietiakiai (>=5.0): "<<kietiakiai.size()<<endl;
+    cout<<kiekis<<" irasu testo laikas: "<<fixed<<setprecision(6)<<L.skaitymas+L.rikiavimas+L.dalijimas+L.vargsiukai+L.kietiakiai<<" s"<<endl;
+    return L;
 }
