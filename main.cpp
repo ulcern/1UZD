@@ -19,7 +19,7 @@
 #include <random>
 #include <fstream>
 #include <sstream> //istringstream eilutei skaidyti 
-#include <chrono> //matuojam kaip ilgai kuriu failą
+#include <chrono> //matuoju failų kūrimo laiką
 
 using std::cout;
 using std::cin;
@@ -79,8 +79,9 @@ int main()
         else if(meniu==5){
             int kiekis, nd_sk;
             cout<<"Kiek studentu duomenu sugeneruoti? Iveskite skaiciu: 1000, 10000, 100000, 1000000, 10000000. Taip pat gali ivesti 0, jei nori sukurti visus 5 failus is karto : ";
-            while(!(cin>>kiekis)||kiekis<0){
-                cout<<"Skaicius neteisingai ivestas (reikia sveikojo skaiciaus, ne mazesnio uz 0). Prasau bandykite dar karta: ";
+            //tinka tik 0 arba 1000, 10000, 100000, 1000000, 10000000
+            while(!(cin>>kiekis)||(kiekis!=0&&kiekis!=1000&&kiekis!=10000&&kiekis!=100000&&kiekis!=1000000&&kiekis!=10000000)){
+                cout<<"Problema! Uzduotis praso, kad butu sugeneruoti failai su 1000, 10000, 100000, 1000000 arba 10000000 irasu. Pasirink ir ivesk viena is siu skaiciu (arba 0, jeigu nori, kad visi 5 failai butu sukurti is karto). Aciu:) ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
@@ -386,7 +387,7 @@ void Generuoti_faila(int kiekis, int nd_sk){
 
     string failo_vardas="studentai"+std::to_string(kiekis)+".txt";
 
-    auto pradzia=std::chrono::high_resolution_clock::now(); //laikas pradedamas skaičiuoti
+    auto pradzia=std::chrono::high_resolution_clock::now(); //laikas pradedamas skaiciuoti
 
     std::ofstream G(failo_vardas);
     if(!G){
