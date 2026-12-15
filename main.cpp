@@ -4,9 +4,11 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas12.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas2.cpp -o studentai.exe; .\studentai.exe
 
-//Čia bus galutinis kodas ištestuotas ir įkeltas
+//Čia v0.2 paimu kodą iš v0.1 ir dirbu iš naujo su tuo ką turiu taigi, Kodas12.cpp tampa Kodas1.cpp, nes naujame folder dirbu su juo
+
+
 
 #include <iostream>
 #include <string>
@@ -17,6 +19,7 @@
 #include <random>
 #include <fstream>
 #include <sstream> //istringstream eilutei skaidyti 
+#include <chrono> //matuojam kaip ilgai kuriu failą
 
 using std::cout;
 using std::cin;
@@ -48,6 +51,7 @@ float Rask_mediana(vector <int> paz);
 bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
 bool Pagal_pavarde(const Studentas &a, const Studentas &b); //rikiavimui pagal pavardę
 void Rasyti_faila(const vector <Studentas> &Grupe, string spr); //rezultatai įrasomi į rezultatai.txt failą
+void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
 
 int main()
 {
@@ -59,9 +63,10 @@ int main()
         cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
         cout<<"3 - nuskaityti studentus is failo"<<endl;
         cout<<"4 - baigti ir parodyti rezultatus"<<endl;
+        cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"Pasirinkimas: ";
-        while(!(cin>>meniu)||meniu<1||meniu>4){
-            cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
+        while(!(cin>>meniu)||meniu<1||meniu>5){
+            cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3, 4 arba 5). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
         }
@@ -71,6 +76,28 @@ int main()
             Grupe.push_back(Stud_iv_atsitiktinai());
         else if(meniu==3)
             Skaityti_faila(Grupe);
+        else if(meniu==5){
+            int kiekis, nd_sk;
+            cout<<"Kiek studentu duomenu sugeneruoti? Iveskite skaiciu: 1000, 10000, 100000, 1000000, 10000000. Taip pat gali ivesti 0, jei nori sukurti visus 5 failus is karto : ";
+            while(!(cin>>kiekis)||kiekis<0){
+                cout<<"Skaicius neteisingai ivestas (reikia sveikojo skaiciaus, ne mazesnio uz 0). Prasau bandykite dar karta: ";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(),'\n');
+            }
+            cout<<"Kiek namu darbu pazymiu kiekvienam studentui (1-20)? ";
+            while(!(cin>>nd_sk)||nd_sk<1||nd_sk>20){
+                cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 20). Prasau bandykite dar karta: ";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(),'\n');
+            }
+            if(kiekis==0){ //visi 5 failai iš eilės, su tuo paciu nd skaiciumi
+                int dydziai[]={1000, 10000, 100000, 1000000, 10000000};
+                for(int d:dydziai)
+                    Generuoti_faila(d, nd_sk);
+            }
+            else
+                Generuoti_faila(kiekis, nd_sk);
+        }
         else
             break;
     }
@@ -349,4 +376,38 @@ void Rasyti_faila(const vector <Studentas> &Grupe, string spr){
     }
     R.close();
     cout<<"Rezultatai irasyti i faila rezultatai.txt"<<endl;
+}
+
+//Sugeneruojame studentų failą txt sistemoje
+//pirma eilute antraste, toliau VardasX PavardeX, nd_sk nd pažymiai ir egzaminas.
+void Generuoti_faila(int kiekis, int nd_sk){
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<int> pazymys(1, 10);
+
+    string failo_vardas="studentai"+std::to_string(kiekis)+".txt";
+
+    auto pradzia=std::chrono::high_resolution_clock::now(); //laikas pradedamas skaičiuoti
+
+    std::ofstream G(failo_vardas);
+    if(!G){
+        cout<<"Nepavyko sukurti failo "<<failo_vardas<<endl;
+        return;
+    }
+    //antraštė
+    G<<setw(21)<<left<<"Vardas"<<setw(23)<<left<<"Pavarde";
+    for(int i=1; i<=nd_sk; i++)
+        G<<setw(10)<<left<<"ND"+std::to_string(i);
+    G<<"Egz."<<'\n';
+    //studentai
+    for(int i=1; i<=kiekis; i++){
+        G<<setw(21)<<left<<"Vardas"+std::to_string(i)<<setw(23)<<left<<"Pavarde"+std::to_string(i);
+        for(int j=0; j<nd_sk; j++)
+            G<<setw(10)<<left<<pazymys(gen);
+        G<<pazymys(gen)<<'\n'; //paskutinis skaicius - egzaminas
+    }
+    G.close();
+
+    auto pabaiga=std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> trukme=pabaiga-pradzia;
+    cout<<"Sukurtas failas "<<failo_vardas<<" ("<<kiekis<<" studentu) per "<<fixed<<setprecision(3)<<trukme.count()<<" s"<<endl;
 }
