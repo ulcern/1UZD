@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas7.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas9.cpp -o studentai.exe; .\studentai.exe
 
 #include <iostream>
 #include <string>
@@ -238,7 +238,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     std::ifstream F;
     //Jei failo nėra randam dar kartą arba grįžtam į meniu.
     while(true){
-        cout<<"Iveskite failo varda (pvz. kursiokai.txt): ";
+        cout<<"Iveskite failo varda (pvz.: kursiokai.txt studentai100000.txt, studentai10000.txt, studentai1000000.txt): ";
         cin>>failo_vardas;
         F.open(failo_vardas);
         if(F)
