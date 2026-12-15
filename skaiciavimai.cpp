@@ -19,6 +19,27 @@ bool Pagal_galutini(const Studentas &a, const Studentas &b){
     return a.galutinis<b.galutinis;
 }
 
+void Rikiuoti(vector <Studentas> &Grupe, int rikiuoti){
+    if(rikiuoti==1)
+        sort(Grupe.begin(), Grupe.end(), Pagal_varda);
+    else if(rikiuoti==2)
+        sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
+    else if(rikiuoti==4)
+        sort(Grupe.begin(), Grupe.end(), Pagal_galutini);
+    //3 - nerikiuojam
+}
+
+//list elementai atmintyje nėra vienas šalia kito, todėl std::sort netinka.
+//list::sort() rikiuoja perjungdamas rodykles tarp mazgų, o ne kopijuodamas pačius studentus.
+void Rikiuoti(list <Studentas> &Grupe, int rikiuoti){
+    if(rikiuoti==1)
+        Grupe.sort(Pagal_varda);
+    else if(rikiuoti==2)
+        Grupe.sort(Pagal_pavarde);
+    else if(rikiuoti==4)
+        Grupe.sort(Pagal_galutini);
+}
+
 //Pažymiai perduodami kopija, todėl studento tikri pažymiai yra surikiuojami tik skaičiuojant medianą, o ne išsaugomi surikiuoti.
 float Rask_mediana(vector <int> paz){
     float mediana;

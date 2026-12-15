@@ -150,12 +150,7 @@ int main()
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
-    if(rikiuoti==1)
-        sort(Grupe.begin(), Grupe.end(), Pagal_varda);
-    else if(rikiuoti==2)
-        sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
-    else if(rikiuoti==4)
-        sort(Grupe.begin(), Grupe.end(), Pagal_galutini);
+    Rikiuoti(Grupe, rikiuoti);
     //3 reiškia nerikiuojam, todėl studentai lieka tokia tvarka, kokia buvo įvesti
     int kur; //ką daryti su gautais rezultatais
     cout<<"Ka daryti su gautais rezultatais? Parodyti ekrane (1), sukurti faila rezultatai.txt (2), abu (3): ";

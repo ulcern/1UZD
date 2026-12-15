@@ -209,12 +209,7 @@ Laikai Testuoti_faila(int kiekis, int rikiuoti){
 
     //2. rikiavimas pagal naudotojo pasirinktą parametrą (3 - nerikiuojam)
     pradzia=high_resolution_clock::now();
-    if(rikiuoti==1)
-        sort(Grupe.begin(), Grupe.end(), Pagal_varda);
-    else if(rikiuoti==2)
-        sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
-    else if(rikiuoti==4)
-        sort(Grupe.begin(), Grupe.end(), Pagal_galutini);
+    Rikiuoti(Grupe, rikiuoti);
     L.rikiavimas=duration<double>(high_resolution_clock::now()-pradzia).count();
     cout<<kiekis<<" irasu rikiavimo laikas: "<<fixed<<setprecision(6)<<L.rikiavimas<<" s"<<endl;
 
