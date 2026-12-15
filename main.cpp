@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas6.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas5.cpp -o studentai.exe; .\studentai.exe
 
 //Čia v0.2 paimu kodą iš v0.1 ir dirbu iš naujo su tuo ką turiu taigi, Kodas12.cpp tampa Kodas1.cpp, nes naujame folder dirbu su juo
 
@@ -48,10 +48,9 @@ void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi iš failo
 float Rask_mediana(vector <int> paz);
 bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
 bool Pagal_pavarde(const Studentas &a, const Studentas &b); //rikiavimui pagal pavardę
-void Rasyti_faila(const vector <Studentas> &Grupe, string spr); //rezultatai įrasomi į rezultatai.txt failą
+void Rasyti_faila(const vector <Studentas> &Grupe, string spr, string failo_vardas); //rezultatai įrašomi į nurodytą failą
 void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
-void Padalinti(vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai); //studentai padalinami į dvi grupes pagal galutinį balą
-void Rasyti_grupe(const vector <Studentas> &grupe, string failo_vardas); //grupė įrašoma į atskirą failą
+void Padalinti(const vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai); //studentai padalinami į dvi grupes pagal galutinį balą (vid.)
 
 int main()
 {
@@ -62,7 +61,7 @@ int main()
         cout<<"1 - ivesti studenta (pazymius rasyti ranka)"<<endl;
         cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
         cout<<"3 - nuskaityti studentus is failo"<<endl;
-        cout<<"4 - baigti ir parodyti rezultatus"<<endl;
+        cout<<"4 - baigti, parodyti rezultatus ir padalinti studentus i vargsiukus (<5.0) ir kietiakius (>=5.0)"<<endl;
         cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"Pasirinkimas: ";
         while(!(cin>>meniu)||meniu<1||meniu>5){
@@ -162,14 +161,22 @@ int main()
         }
     }
     if(kur==2||kur==3) //irasom i faila
-        Rasyti_faila(Grupe, spr); //tie patyys rezultatai įrašomi ir į failą
+        Rasyti_faila(Grupe, spr, "rezultatai.txt"); //tie patys rezultatai įrašomi ir į failą
 
-    //Studentai padalinami į vargsiukus (<5.0) ir kietiakus (>=5.0) ir išvedami į du naujus failus.
+    //v0.2: studentai padalinami į dvi grupes ir išvedami į du naujus failus.
+    //Dalinama visada pagal galutinį balą su vidurkiu, todėl ir grupių failuose rodomas Galutinis (Vid.).
+    //Prie failo vardo pridedamas studentų skaičius (pvz. vargsiukai10000.txt), kad kiekvieno failo rezultatai vienas kito neperrašytų.
+    string kiekis=std::to_string(Grupe.size());
     vector <Studentas> vargsiukai, kietiakiai;
     Padalinti(Grupe, vargsiukai, kietiakiai);
-    Rasyti_grupe(vargsiukai, "vargsiukai.txt");
-    Rasyti_grupe(kietiakiai, "kietiakiai.txt");
-    cout<<"Vargsiukai (<5.0): "<<vargsiukai.size()<<", kietiakiai (>=5.0): "<<kietiakiai.size()<<endl;
+    cout<<"Vargsiukai (<5.0): "<<vargsiukai.size()<<endl;
+    cout<<"Kietiakiai (>=5.0): "<<kietiakiai.size()<<endl;
+
+    auto pradzia=std::chrono::high_resolution_clock::now();
+    Rasyti_faila(vargsiukai, "vidurki", "vargsiukai"+kiekis+".txt"); //galutinis < 5.0
+    Rasyti_faila(kietiakiai, "vidurki", "kietiakiai"+kiekis+".txt"); //galutinis >= 5.0
+    std::chrono::duration<double> trukme=std::chrono::high_resolution_clock::now()-pradzia;
+    cout<<"Grupiu isvedimas i du failus uztruko "<<fixed<<setprecision(3)<<trukme.count()<<" s"<<endl;
     return 0;
 }
 
@@ -348,11 +355,12 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     cout<<"Is failo nuskaityta studentu: "<<nuskaityta<<endl;
 }
 
-//Rezultatai įkeliami į failą rezultatai.txt (tokia pat lentelė kaip ekrane).
-void Rasyti_faila(const vector <Studentas> &Grupe, string spr){
-    std::ofstream R("rezultatai.txt");
+//Rezultatai įkeliami į nurodytą failą (tokia pat lentelė kaip ekrane).
+//Ta pati funkcija naudojama rezultatai.txt, vargsiukai<kiekis>.txt ir kietiakiai<kiekis>.txt failams.
+void Rasyti_faila(const vector <Studentas> &Grupe, string spr, string failo_vardas){
+    std::ofstream R(failo_vardas);
     if(!R){
-        cout<<"Nepavyko sukurti failo rezultatai.txt"<<endl;
+        cout<<"Nepavyko sukurti failo "<<failo_vardas<<endl;
         return;
     }
     if(spr=="vidurki"){
@@ -374,16 +382,16 @@ void Rasyti_faila(const vector <Studentas> &Grupe, string spr){
         }
     }
     R<<endl;
-    for(auto Past:Grupe){
+    for(const auto &Past:Grupe){
         R<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
         if(spr=="vidurki"||spr=="abu")
-            R<<setw(20)<<left<<fixed<<setprecision(2)<<Past.galutinis;
+            R<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis;
         if(spr=="mediana"||spr=="abu")
-            R<<setw(20)<<left<<fixed<<setprecision(2)<<Past.mediana;
+            R<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana;
         R<<endl;
     }
     R.close();
-    cout<<"Rezultatai irasyti i faila rezultatai.txt"<<endl;
+    cout<<"Rezultatai irasyti i faila "<<failo_vardas<<endl;
 }
 
 //Sugeneruojame studentų failą txt sistemoje
@@ -429,30 +437,20 @@ void Generuoti_faila(int kiekis, int nd_sk){
     cout<<"Sukurtas failas "<<failo_vardas<<" ("<<kiekis<<" studentu) per "<<fixed<<setprecision(3)<<trukme.count()<<" s"<<endl;
 }
 
-//Studentai padalinami į dvi grupes pagal galutinį balą (vidurkį).
-//std::move perkelia studentą, o ne kopijuoja, todėl su 10 mln. įrašų atmintis neišsidvigubina.
-//Po padalinimo Grupe išvaloma, nes jos studentai jau perkelti.
-void Padalinti(vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai){
-    for(auto &Past:Grupe){
-        if(Past.galutinis<5.0)
-            vargsiukai.push_back(std::move(Past));
-        else
-            kietiakiai.push_back(std::move(Past));
-    }
-    Grupe.clear();
-}
+//Studentai padalinami į dvi grupes: galutinis < 5.0 - vargsiukai, galutinis >= 5.0 - kietiakiai.
+//Lyginamas galutinis balas, skaičiuotas su vidurkiu (galutinis).
+//Grupe perduodama per const &, todėl ji nekopijuojama ir nepakeičiama.
+void Padalinti(const vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai){
+    auto pradzia=std::chrono::high_resolution_clock::now();
 
-//Į failą įrašomas vardas, pavardė ir galutinis balas (vidurkis).
-void Rasyti_grupe(const vector <Studentas> &grupe, string failo_vardas){
-    std::ofstream R(failo_vardas);
-    if(!R){
-        cout<<"Nepavyko sukurti failo "<<failo_vardas<<endl;
-        return;
+    for(const auto &S:Grupe){
+        if(S.galutinis<5.0)
+            vargsiukai.push_back(S);
+        else
+            kietiakiai.push_back(S);
     }
-    R<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<"Galutinis (Vid.)"<<'\n';
-    R<<string(56, '-')<<'\n';
-    for(const auto &Past:grupe)
-        R<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde<<fixed<<setprecision(2)<<Past.galutinis<<'\n';
-    R.close();
-    cout<<"Sukurtas failas "<<failo_vardas<<endl;
+
+    auto pabaiga=std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> trukme=pabaiga-pradzia;
+    cout<<"Studentu dalijimas i dvi grupes uztruko "<<fixed<<setprecision(3)<<trukme.count()<<" s"<<endl;
 }
