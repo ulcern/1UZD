@@ -12,6 +12,7 @@ Studentas Stud_iv(){
     while(true){ //pažymių sk. iš anksto idk rašom, kol įves 0
         cout<<"Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
         while(!(cin>>laikinas_paz)||laikinas_paz<0||laikinas_paz>10){
+            Tikrinti_pabaiga();
             cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10, arba 0, jei norima baigti). Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -24,6 +25,7 @@ Studentas Stud_iv(){
     n=Pirmas.paz.size(); //pažymių skaičius sužinomas tik baigus įvedimą
     cout<<"Iveskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" egzamino pazymi: ";
     while(!(cin>>Pirmas.egz)||Pirmas.egz<1||Pirmas.egz>10){
+        Tikrinti_pabaiga();
         cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10). Iveskite egzamino pazymi: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -83,4 +85,13 @@ Studentas Stud_iv_atsitiktinai(){
         Pirmas.mediana=Pirmas.egz*0.6;
     }
     return Pirmas;
+}
+
+//Jei įvestis pasibaigė (EOF - pvz. Ctrl+Z/Ctrl+D arba duomenys paduoti iš failo ir jie baigėsi),
+//cin.clear() nebepadeda ir while ciklas kartotųsi amžinai. Todėl tokiu atveju programa baigiama.
+void Tikrinti_pabaiga(){
+    if(cin.eof()){
+        cout<<endl<<"Ivestis baigesi (EOF), programa baigiama."<<endl;
+        std::exit(0);
+    }
 }

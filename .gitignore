@@ -66,3 +66,9 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Sugeneruoti studentu ir rezultatu failai (10 000 000 irasu failas per didelis GitHub'ui)
+studentai*.txt
+vargsiukai*.txt
+kietiakiai*.txt
+rezultatai.txt

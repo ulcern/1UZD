@@ -11,6 +11,7 @@
 #include <fstream>
 #include <sstream> //istringstream eilutei skaidyti 
 #include <chrono> //matuoju failų kūrimo laiką
+#include <cstdlib> //exit(), kai baigiasi įvestis
 
 using std::cout;
 using std::cin;
@@ -32,4 +33,13 @@ struct Studentas{
     int egz; //egzaminas
     double galutinis;
     double mediana; //surikiuosime pažymius ir imsime vidurinį (lyginiu atveju bus dviejų vidurinių vidurkį).
+    };
+
+//Vieno failo testo laikai (sekundėmis). Kaip pernai, tik vietoj 5 atskirų double kintamųjų - viena struktūra.
+struct Laikai{
+    double skaitymas=0;
+    double rikiavimas=0;
+    double dalijimas=0;
+    double vargsiukai=0; //vargsiukų failo išvedimas
+    double kietiakiai=0; //kietiakų failo išvedimas
     };

@@ -6,3 +6,4 @@
 
 Studentas Stud_iv();
 Studentas Stud_iv_atsitiktinai();
+void Tikrinti_pabaiga(); //jei įvestis pasibaigė (EOF), programa tvarkingai baigiama, kad neliktų amžino ciklo

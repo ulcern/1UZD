@@ -23,11 +23,12 @@ int main()
         cout<<"1 - ivesti studenta (pazymius rasyti ranka)"<<endl;
         cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
         cout<<"3 - nuskaityti studentus is failo"<<endl;
-        cout<<"4 - baigti, parodyti rezultatus ir padalinti studentus i vargsiukus (<5.0) ir kietiakius (>=5.0)"<<endl;
+        cout<<"4 - baigti ir parodyti rezultatus"<<endl;
         cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"6 - padalinti sugeneruotus failus i vargsiukus ir kietiakius"<<endl;
         cout<<"Pasirinkimas: ";
         while(!(cin>>meniu)||meniu<1||meniu>6){
+            Tikrinti_pabaiga();
             cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3, 4, 5 arba 6). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -43,12 +44,14 @@ int main()
             cout<<"Kiek studentu duomenu sugeneruoti? Iveskite skaiciu: 1000, 10000, 100000, 1000000, 10000000. Taip pat gali ivesti 0, jei nori sukurti visus 5 failus is karto : ";
             //tinka tik 0 arba 1000, 10000, 100000, 1000000, 10000000
             while(!(cin>>kiekis)||(kiekis!=0&&kiekis!=1000&&kiekis!=10000&&kiekis!=100000&&kiekis!=1000000&&kiekis!=10000000)){
+                Tikrinti_pabaiga();
                 cout<<"Problema! Uzduotis praso, kad butu sugeneruoti failai su 1000, 10000, 100000, 1000000 arba 10000000 irasu. Pasirink ir ivesk viena is siu skaiciu (arba 0, jeigu nori, kad visi 5 failai butu sukurti is karto). Aciu:) ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
             cout<<"Kiek namu darbu pazymiu kiekvienam studentui (1-20)? ";
             while(!(cin>>nd_sk)||nd_sk<1||nd_sk>20){
+                Tikrinti_pabaiga();
                 cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 20). Prasau bandykite dar karta: ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -65,23 +68,63 @@ int main()
             int kiekis, rikiuoti;
             cout<<"Kuri faila padalinti? Iveskite 1000, 10000, 100000, 1000000, 10000000 arba 0, jei norite padalinti visus 5 failus: ";
             while(!(cin>>kiekis)||(kiekis!=0&&kiekis!=1000&&kiekis!=10000&&kiekis!=100000&&kiekis!=1000000&&kiekis!=10000000)){
+                Tikrinti_pabaiga();
                 cout<<"Skaicius neteisingai ivestas (galima ivesti tik 0, 1000, 10000, 100000, 1000000 arba 10000000). Prasau bandykite dar karta: ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
             cout<<"Ar rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3), galutini bala (4)? ";
             while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>4){
+                Tikrinti_pabaiga();
                 cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
-            if(kiekis==0){ //visi 5 failai iš eilės, kiekvienas padalinamas atskirai (gaunasi 10 failų)
-                int dydziai[]={1000, 10000, 100000, 1000000, 10000000};
-                for(int d:dydziai)
-                    Dalinti_faila(d, rikiuoti);
+            //Kaip pernai: parametras klausiamas tik kartą, o tada failai testuojami KARTAI kartų be jokių klausimų.
+            //Testuojama tik su jau sukurtais failais (meniu 5), todėl kiekvieną kartą duomenys tie patys.
+            const int KARTAI=3;
+            vector <int> dydziai;
+            if(kiekis==0) //visi 5 failai iš eilės
+                dydziai={1000, 10000, 100000, 1000000, 10000000};
+            else
+                dydziai={kiekis};
+            vector <Laikai> sumos(dydziai.size()); //kiekvienam failui sudedami visų kartų laikai
+            for(int k=0; k<KARTAI; k++){
+                cout<<endl<<k+1<<" iteracija:"<<endl;
+                for(size_t i=0; i<dydziai.size(); i++){
+                    Laikai L=Testuoti_faila(dydziai[i], rikiuoti);
+                    sumos[i].skaitymas+=L.skaitymas;
+                    sumos[i].rikiavimas+=L.rikiavimas;
+                    sumos[i].dalijimas+=L.dalijimas;
+                    sumos[i].vargsiukai+=L.vargsiukai;
+                    sumos[i].kietiakiai+=L.kietiakiai;
+                }
+            }
+            //Vidurkių lentelė pirma surašoma į buferį T, tada parodoma ekrane ir įrašoma į testavimo_rezultatai.txt
+            //(kaip pernai Testavimas.txt - lieka testavimo įrodymas ir lengva perkelti į README.md).
+            std::stringstream T;
+            T<<"VIDURKIAI IS "<<KARTAI<<" ITERACIJU (s), rikiavimo pasirinkimas: "<<rikiuoti<<endl;
+            T<<setw(12)<<left<<"Irasu"<<setw(12)<<left<<"Skaitymas"<<setw(12)<<left<<"Rikiavimas"<<setw(12)<<left<<"Dalijimas"
+             <<setw(14)<<left<<"Vargsiukai"<<setw(14)<<left<<"Kietiakiai"<<"Is viso"<<endl;
+            for(size_t i=0; i<dydziai.size(); i++){
+                Laikai &S=sumos[i];
+                if(S.skaitymas==0){ //failas nebuvo rastas
+                    T<<setw(12)<<left<<dydziai[i]<<"failas nerastas"<<endl;
+                    continue;
+                }
+                double viso=S.skaitymas+S.rikiavimas+S.dalijimas+S.vargsiukai+S.kietiakiai;
+                T<<fixed<<setprecision(6)<<setw(12)<<left<<dydziai[i]<<setw(12)<<left<<S.skaitymas/KARTAI<<setw(12)<<left<<S.rikiavimas/KARTAI
+                 <<setw(12)<<left<<S.dalijimas/KARTAI<<setw(14)<<left<<S.vargsiukai/KARTAI<<setw(14)<<left<<S.kietiakiai/KARTAI<<viso/KARTAI<<endl;
+            }
+            cout<<endl<<T.str();
+            std::ofstream R("testavimo_rezultatai.txt");
+            if(R){
+                R<<T.str();
+                R.close();
+                cout<<"Vidurkiai irasyti i faila testavimo_rezultatai.txt"<<endl;
             }
             else
-                Dalinti_faila(kiekis, rikiuoti);
+                cout<<"Nepavyko sukurti failo testavimo_rezultatai.txt"<<endl;
         }
         else
             break;
@@ -93,13 +136,16 @@ int main()
     string spr; //pasirinkimas: vidurki, mediana arba abu
     cout<<"Ka man isvesti: galutini vidurki/mediana/abu? ";
     cin>>spr;
+    Tikrinti_pabaiga();
     while(spr!="vidurki"&&spr!="mediana"&&spr!="abu"){
         cout<<"Duomuo neteisingai ivestas (galima pasirinkti tik: vidurki, mediana arba abu). Prasau bandykite dar karta: ";
         cin>>spr;
+        Tikrinti_pabaiga();
     }
     int rikiuoti;
     cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3), galutini bala (4)? ";
     while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>4){
+        Tikrinti_pabaiga();
         cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -114,6 +160,7 @@ int main()
     int kur; //ką daryti su gautais rezultatais
     cout<<"Ka daryti su gautais rezultatais? Parodyti ekrane (1), sukurti faila rezultatai.txt (2), abu (3): ";
     while(!(cin>>kur)||kur<1||kur>3){
+        Tikrinti_pabaiga();
         cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -150,16 +197,6 @@ int main()
     if(kur==2||kur==3) //irasom i faila
         Rasyti_faila(Grupe, spr, "rezultatai.txt"); //tie patys rezultatai įrašomi ir į failą
 
-    //v0.2: studentai padalinami į dvi grupes ir išvedami į du naujus failus.
-    //Dalinama visada pagal galutinį balą su vidurkiu, todėl ir grupių failuose rodomas Galutinis (Vid.).
-    //Prie failo vardo pridedamas studentų skaičius (pvz. vargsiukai10000.txt), kad kiekvieno failo rezultatai vienas kito neperrašytų.
-    string kiekis=std::to_string(Grupe.size());
-    vector <Studentas> vargsiukai, kietiakiai;
-    Padalinti(Grupe, vargsiukai, kietiakiai);
-    cout<<"Vargsiukai (<5.0): "<<vargsiukai.size()<<endl;
-    cout<<"Kietiakiai (>=5.0): "<<kietiakiai.size()<<endl;
-
-    Rasyti_faila(vargsiukai, "vidurki", "vargsiukai"+kiekis+".txt"); //galutinis < 5.0
-    Rasyti_faila(kietiakiai, "vidurki", "kietiakiai"+kiekis+".txt"); //galutinis >= 5.0
+    //Studentų dalijimas į vargsiukus ir kietiakius daromas tik per meniu 6.
     return 0;
 }
