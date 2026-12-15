@@ -29,17 +29,36 @@ void Programa(string konteinerio_pav)
         cout<<"4 - baigti ir parodyti rezultatus"<<endl;
         cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"6 - padalinti sugeneruotus failus i vargsiukus ir kietiakius"<<endl;
+        cout<<"7 - parodyti visu studentu adresus atmintyje"<<endl;
         cout<<"Pasirinkimas: ";
-        while(!(cin>>meniu)||meniu<1||meniu>6){
+        while(!(cin>>meniu)||meniu<1||meniu>7){
             Tikrinti_pabaiga();
-            cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3, 4, 5 arba 6). Prasau bandykite dar karta: ";
+            cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 7). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
         }
-        if(meniu==1)
-            Grupe.push_back(Stud_iv());
-        else if(meniu==2)
-            Grupe.push_back(Stud_iv_atsitiktinai());
+        if(meniu==1||meniu==2){
+            if(meniu==1)
+                Grupe.push_back(Stud_iv());
+            else
+                Grupe.push_back(Stud_iv_atsitiktinai());
+            //v0.3: šalia studento duomenų parodomas adresas, kur objektas saugomas atmintyje.
+            //Grupe.back() - ką tik pridėtas studentas, & - jo adresas.
+            const Studentas &S=Grupe.back();
+            cout<<S.vardas<<" "<<S.pavarde<<", galutinis (vid.): "<<fixed<<setprecision(2)<<S.galutinis
+                <<", objekto adresas atmintyje ("<<konteinerio_pav<<"): "<<&S<<endl;
+        }
+        else if(meniu==7){
+            //v0.3: vector elementai saugomi vienas šalia kito (adresai didėja po sizeof(Studentas)),
+            //bet kai vector'iui pritrūksta vietos, visi studentai perkeliami į naują vietą ir adresai pasikeičia.
+            //list kiekvienas studentas yra atskirame mazge, todėl adresai išsibarstę, bet niekada nesikeičia.
+            if(Grupe.empty())
+                cout<<"Studentu dar nera."<<endl;
+            int nr=1;
+            for(const auto &S:Grupe)
+                cout<<nr++<<". "<<setw(20)<<left<<S.vardas<<setw(20)<<left<<S.pavarde<<&S<<endl;
+            cout<<"sizeof(Studentas) = "<<sizeof(Studentas)<<" baitai"<<endl;
+        }
         else if(meniu==3)
             Skaityti_faila(Grupe);
         else if(meniu==5){
