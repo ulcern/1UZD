@@ -85,7 +85,7 @@ int main()
     int rikiuoti;
     cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3)? ";
     while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>3){
-        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
+        cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
@@ -93,7 +93,7 @@ int main()
         sort(Grupe.begin(), Grupe.end(), Pagal_varda);
     else if(rikiuoti==2)
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
-    //3 reiškia nerikiuojam, todėl studentai lieka tokia tvarka, kokia buvo įvesti
+    //3 - nerikiuojam, studentai lieka tokia tvarka, kokia buvo ivesti
     if(spr=="vidurki"){
         cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
         for(int i=0; i<50; i++){
@@ -238,7 +238,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     std::ifstream F;
     //Jei failo nėra randam dar kartą arba grįžtam į meniu.
     while(true){
-        cout<<"Iveskite failo varda (pvz.: kursiokai.txt studentai100000.txt, studentai10000.txt, studentai1000000.txt): ";
+        cout<<"Iveskite failo varda (pvz. kursiokai.txt): ";
         cin>>failo_vardas;
         F.open(failo_vardas);
         if(F)
