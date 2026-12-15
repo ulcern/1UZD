@@ -18,6 +18,9 @@ void Generuoti_faila(int kiekis, int nd_sk){
     }
     Tikrinti.close();
 
+    //Laikas matuojamas tik tada, kai failas tikrai kuriamas (jei failas jau yra, išeinam anksčiau ir nieko nematuojam).
+    auto pradzia=std::chrono::high_resolution_clock::now(); //laikas pradedamas skaiciuoti
+
     //Kaip pernai: pirma viskas surašoma į buferį (stringstream), o tada į failą įrašoma vienu kartu.
     std::stringstream B;
     //antraštė
@@ -40,7 +43,10 @@ void Generuoti_faila(int kiekis, int nd_sk){
     }
     G<<B.str(); //visas buferis į failą vienu kartu
     G.close();
-    cout<<"Sukurtas failas "<<failo_vardas<<" ("<<kiekis<<" studentu)"<<endl;
+
+    auto pabaiga=std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> trukme=pabaiga-pradzia;
+    cout<<"Sukurtas failas "<<failo_vardas<<" ("<<kiekis<<" studentu) per "<<fixed<<setprecision(3)<<trukme.count()<<" s"<<endl;
 }
 
 void Skaityti_faila(vector <Studentas> &Grupe){
