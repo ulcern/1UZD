@@ -83,16 +83,17 @@ int main()
         cin>>spr;
     }
     int rikiuoti;
-    cout<<"Rikiuoti studentus pagal vardus (1) ar pavardes (2)? ";
-    while(!(cin>>rikiuoti)||(rikiuoti!=1&&rikiuoti!=2)){
-        cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1 arba 2). Prasau bandykite dar karta: ";
+    cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3)? ";
+    while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>3){
+        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
     if(rikiuoti==1)
         sort(Grupe.begin(), Grupe.end(), Pagal_varda);
-    else
+    else if(rikiuoti==2)
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
+    //3 reiškia nerikiuojam, todėl studentai lieka tokia tvarka, kokia buvo įvesti
     if(spr=="vidurki"){
         cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
         for(int i=0; i<50; i++){
