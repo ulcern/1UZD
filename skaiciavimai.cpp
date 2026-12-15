@@ -51,8 +51,6 @@ float Rask_mediana(vector <int> paz){
     return mediana;
 }
 
-//v0.3: galutinis balas skaičiuojamas vienoje vietoje (anksčiau tas pats kodas kartojosi 4 kartus).
-//Jei nd pažymių nėra, namų darbų dalis=0, todėl galutinis=0.6*egz.
 void Skaiciuoti_galutini(Studentas &S){
     if(S.paz.empty()){
         S.galutinis=S.egz*0.6;
@@ -64,16 +62,4 @@ void Skaiciuoti_galutini(Studentas &S){
         sum+=p;
     S.galutinis=double(sum)/double(S.paz.size())*0.4+S.egz*0.6;
     S.mediana=Rask_mediana(S.paz)*0.4+S.egz*0.6;
-}
-
-//Studentai padalinami į dvi grupes: galutinis < 5.0 - vargsiukai, galutinis >= 5.0 - kietiakiai.
-//Lyginamas galutinis balas, skaičiuotas su vidurkiu (galutinis).
-//Grupe perduodama per const &, todėl ji nekopijuojama ir nepakeičiama.
-void Padalinti(const vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai){
-    for(const auto &S:Grupe){
-        if(S.galutinis<5.0)
-            vargsiukai.push_back(S);
-        else
-            kietiakiai.push_back(S);
-    }
 }
