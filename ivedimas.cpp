@@ -2,8 +2,7 @@
 #include "skaiciavimai.h" //Rask_mediana
 
 Studentas Stud_iv(){
-    int n, laikinas_paz, sum=0;
-    float mediana;
+    int laikinas_paz;
     Studentas Pirmas;
     cout<<"Iveskite studento duomenis: "<<endl;
     cout<<"Vardas: "; cin>>Pirmas.vardas;
@@ -20,9 +19,7 @@ Studentas Stud_iv(){
         if(laikinas_paz==0) //0 reiškia paž įvedimo pabaigą
             break;
         Pirmas.paz.push_back(laikinas_paz);
-        sum+=laikinas_paz;
     }
-    n=Pirmas.paz.size(); //pažymių skaičius sužinomas tik baigus įvedimą
     cout<<"Iveskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" egzamino pazymi: ";
     while(!(cin>>Pirmas.egz)||Pirmas.egz<1||Pirmas.egz>10){
         Tikrinti_pabaiga();
@@ -30,15 +27,7 @@ Studentas Stud_iv(){
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
-    if(n!=0){
-        Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
-        mediana=Rask_mediana(Pirmas.paz);
-        Pirmas.mediana=mediana*0.4+Pirmas.egz*0.6;
-    }
-    else{ //studentas neturi nd pažymių: medianos skaičiuoti negalima, todėl namų darbų dalis=0 ir bus galutinis=0.6*egz
-        Pirmas.galutinis=Pirmas.egz*0.6;
-        Pirmas.mediana=Pirmas.egz*0.6;     
-    }
+    Skaiciuoti_galutini(Pirmas);
     return Pirmas;
 }
 
@@ -52,8 +41,7 @@ Studentas Stud_iv_atsitiktinai(){
     //kiek: kiek paz sugeneruoti (nuo 0 iki 20), pazymys=vienas pazymys (nuo 1 iki 10).
     std::uniform_int_distribution<int> kiek(0, 20), pazymys(1, 10);
 
-    int n, laikinas_paz, sum=0;
-    float mediana;
+    int n, laikinas_paz;
     Studentas Pirmas;
     cout<<"Iveskite studento duomenis: "<<endl;
     cout<<"Vardas: "; cin>>Pirmas.vardas;
@@ -66,7 +54,6 @@ Studentas Stud_iv_atsitiktinai(){
     for(int a=0; a<n; a++){
         laikinas_paz=pazymys(gen);
         Pirmas.paz.push_back(laikinas_paz);
-        sum+=laikinas_paz;
         cout<<" "<<laikinas_paz;
     }
 
@@ -74,16 +61,7 @@ Studentas Stud_iv_atsitiktinai(){
     Pirmas.egz=pazymys(gen);
     cout<<endl<<"Egzamino rezultatas: "<<Pirmas.egz<<endl;
 
-    //Gal bus daromas taip pat kaip Stud_iv funkcijoje.
-    if(n!=0){
-        Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
-        mediana=Rask_mediana(Pirmas.paz);
-        Pirmas.mediana=mediana*0.4+Pirmas.egz*0.6;
-    }
-    else{
-        Pirmas.galutinis=Pirmas.egz*0.6;
-        Pirmas.mediana=Pirmas.egz*0.6;
-    }
+    Skaiciuoti_galutini(Pirmas);
     return Pirmas;
 }
 

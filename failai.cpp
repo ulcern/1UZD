@@ -106,17 +106,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
         //paskutinis sk. eiluteje yra egzaminas, o likę nd
         Pirmas.egz=Pirmas.paz.back();
         Pirmas.paz.pop_back();
-        int n=Pirmas.paz.size(), sum=0;
-        for(int p:Pirmas.paz)
-            sum+=p;
-        if(n!=0){
-            Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
-            Pirmas.mediana=Rask_mediana(Pirmas.paz)*0.4+Pirmas.egz*0.6;
-        }
-        else{
-            Pirmas.galutinis=Pirmas.egz*0.6;
-            Pirmas.mediana=Pirmas.egz*0.6;
-        }
+        Skaiciuoti_galutini(Pirmas);
         Grupe.push_back(Pirmas);
         nuskaityta++;
     }
@@ -147,17 +137,7 @@ void Skaityti_sugeneruota(string failo_vardas, vector <Studentas> &Grupe){
         //paskutinis sk. eilutėje yra egzaminas, o likę nd
         Pirmas.egz=Pirmas.paz.back();
         Pirmas.paz.pop_back();
-        int n=Pirmas.paz.size(), sum=0;
-        for(int p:Pirmas.paz)
-            sum+=p;
-        if(n!=0){
-            Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
-            Pirmas.mediana=Rask_mediana(Pirmas.paz)*0.4+Pirmas.egz*0.6;
-        }
-        else{
-            Pirmas.galutinis=Pirmas.egz*0.6;
-            Pirmas.mediana=Pirmas.egz*0.6;
-        }
+        Skaiciuoti_galutini(Pirmas);
         Grupe.push_back(Pirmas);
     }
     F.close();
