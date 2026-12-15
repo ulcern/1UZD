@@ -13,6 +13,9 @@
 #include <chrono> //matuoju failų kūrimo laiką
 #include <cstdlib> //exit(), kai baigiasi įvestis
 
+#include <list> //v0.3: antras konteineris palyginimui su vector
+
+using std::list;
 using std::cout;
 using std::cin;
 using std::endl;
