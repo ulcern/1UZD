@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas6.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas7.cpp -o studentai.exe; .\studentai.exe
 
 #include <iostream>
 #include <string>
@@ -41,8 +41,10 @@ struct Studentas{
 
 Studentas Stud_iv();
 Studentas Stud_iv_atsitiktinai();
-void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi is failo ir pridedami i Grupe
+void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi iš failo ir pridedami į Grupe
 float Rask_mediana(vector <int> paz);
+bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
+bool Pagal_pavarde(const Studentas &a, const Studentas &b); //rikiavimui pagal pavardę
 
 int main()
 {
@@ -80,6 +82,17 @@ int main()
         cout<<"Duomuo neteisingai ivestas (galima pasirinkti tik: vidurki, mediana arba abu). Prasau bandykite dar karta: ";
         cin>>spr;
     }
+    int rikiuoti;
+    cout<<"Rikiuoti studentus pagal vardus (1) ar pavardes (2)? ";
+    while(!(cin>>rikiuoti)||(rikiuoti!=1&&rikiuoti!=2)){
+        cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1 arba 2). Prasau bandykite dar karta: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');
+    }
+    if(rikiuoti==1)
+        sort(Grupe.begin(), Grupe.end(), Pagal_varda);
+    else
+        sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
     if(spr=="vidurki"){
         cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
         for(int i=0; i<50; i++){
@@ -108,6 +121,20 @@ int main()
         cout<<endl;
     }
     return 0;
+}
+
+//sort naudoja šias funkcijas 2 stud. palyginti: true, jei a turi eiti pries b.
+//Jei vardai vienodi, lyginamos pavardes (ir atvirkščiai).
+bool Pagal_varda(const Studentas &a, const Studentas &b){
+    if(a.vardas!=b.vardas)
+        return a.vardas<b.vardas;
+    return a.pavarde<b.pavarde;
+}
+
+bool Pagal_pavarde(const Studentas &a, const Studentas &b){
+    if(a.pavarde!=b.pavarde)
+        return a.pavarde<b.pavarde;
+    return a.vardas<b.vardas;
 }
 
 //Pažymiai perduodami kopija, todėl studento tikri pažymiai yra surikiuojami tik skaičiuojant medianą, o ne išsaugomi surikiuoti.
@@ -208,7 +235,7 @@ Studentas Stud_iv_atsitiktinai(){
 void Skaityti_faila(vector <Studentas> &Grupe){
     string failo_vardas;
     std::ifstream F;
-    //jei failo nera, galima bandyti dar karta arba grizti i meniu
+    //Jei failo nėra randam dar kartą arba grįžtam į meniu.
     while(true){
         cout<<"Iveskite failo varda (pvz. kursiokai.txt): ";
         cin>>failo_vardas;
@@ -233,7 +260,7 @@ void Skaityti_faila(vector <Studentas> &Grupe){
     while(getline(F, eilute)){
         std::istringstream E(eilute);
         Studentas Pirmas;
-        if(!(E>>Pirmas.vardas>>Pirmas.pavarde)) //tuscia eilute - praleidziam
+        if(!(E>>Pirmas.vardas>>Pirmas.pavarde)) //tuscia eilute, todėl praleidziam
             continue;
         string zodis;
         while(E>>zodis){
