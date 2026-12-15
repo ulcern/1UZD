@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -O2 -Wall Kodas5.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -O2 -Wall Kodas6.cpp -o studentai.exe; .\studentai.exe
 
 //Čia v0.2 paimu kodą iš v0.1 ir dirbu iš naujo su tuo ką turiu taigi, Kodas12.cpp tampa Kodas1.cpp, nes naujame folder dirbu su juo
 
@@ -17,7 +17,6 @@
 #include <random>
 #include <fstream>
 #include <sstream> //istringstream eilutei skaidyti 
-
 using std::cout;
 using std::cin;
 using std::endl;
@@ -47,6 +46,7 @@ void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi iš failo
 float Rask_mediana(vector <int> paz);
 bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
 bool Pagal_pavarde(const Studentas &a, const Studentas &b); //rikiavimui pagal pavardę
+bool Pagal_galutini(const Studentas &a, const Studentas &b); //rikiavimui pagal galutinį balą
 void Rasyti_faila(const vector <Studentas> &Grupe, string spr, string failo_vardas); //rezultatai įrašomi į nurodytą failą
 void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
 void Padalinti(const vector <Studentas> &Grupe, vector <Studentas> &vargsiukai, vector <Studentas> &kietiakiai); //studentai padalinami į dvi grupes pagal galutinį balą (vid.)
@@ -108,9 +108,9 @@ int main()
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
-            cout<<"Ar rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3)? ";
-            while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>3){
-                cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
+            cout<<"Ar rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3), galutini bala (4)? ";
+            while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>4){
+                cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
@@ -137,9 +137,9 @@ int main()
         cin>>spr;
     }
     int rikiuoti;
-    cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3)? ";
-    while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>3){
-        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
+    cout<<"Ar man rikiuoti studentus pagal vardus (1), pavardes (2), nerikiuoti (3), galutini bala (4)? ";
+    while(!(cin>>rikiuoti)||rikiuoti<1||rikiuoti>4){
+        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
@@ -147,6 +147,8 @@ int main()
         sort(Grupe.begin(), Grupe.end(), Pagal_varda);
     else if(rikiuoti==2)
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
+    else if(rikiuoti==4)
+        sort(Grupe.begin(), Grupe.end(), Pagal_galutini);
     //3 reiškia nerikiuojam, todėl studentai lieka tokia tvarka, kokia buvo įvesti
     int kur; //ką daryti su gautais rezultatais
     cout<<"Ka daryti su gautais rezultatais? Parodyti ekrane (1), sukurti faila rezultatai.txt (2), abu (3): ";
@@ -213,6 +215,11 @@ bool Pagal_pavarde(const Studentas &a, const Studentas &b){
     if(a.pavarde!=b.pavarde)
         return a.pavarde<b.pavarde;
     return a.vardas<b.vardas;
+}
+
+//Rikiuojama didėjimo tvarka pagal galutinį balą (vidurkį): mažiausias balas pirmas.
+bool Pagal_galutini(const Studentas &a, const Studentas &b){
+    return a.galutinis<b.galutinis;
 }
 
 //Pažymiai perduodami kopija, todėl studento tikri pažymiai yra surikiuojami tik skaičiuojant medianą, o ne išsaugomi surikiuoti.
@@ -525,7 +532,9 @@ void Dalinti_faila(int kiekis, int rikiuoti){
         sort(Grupe.begin(), Grupe.end(), Pagal_varda);
     else if(rikiuoti==2)
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
-    //3 - nerikiuojam
+    else if(rikiuoti==4)
+        sort(Grupe.begin(), Grupe.end(), Pagal_galutini);
+    //nerikiuojam 
     Padalinti(Grupe, vargsiukai, kietiakiai);
     Rasyti_faila(vargsiukai, "vidurki", "vargsiukai"+k+".txt");
     Rasyti_faila(kietiakiai, "vidurki", "kietiakiai"+k+".txt");
