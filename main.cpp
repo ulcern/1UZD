@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas2.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas4.cpp -o studentai.exe; .\studentai.exe
 
 //Čia v0.2 paimu kodą iš v0.1 ir dirbu iš naujo su tuo ką turiu taigi, Kodas12.cpp tampa Kodas1.cpp, nes naujame folder dirbu su juo
 
@@ -386,6 +386,15 @@ void Generuoti_faila(int kiekis, int nd_sk){
     std::uniform_int_distribution<int> pazymys(1, 10);
 
     string failo_vardas="studentai"+std::to_string(kiekis)+".txt";
+
+    //Jei failas jau egzistuoja jo iš naujo nekuriame.
+    //Testavimui turi būti naudojami tie patys failai.
+    std::ifstream Tikrinti(failo_vardas);
+    if(Tikrinti){
+        cout<<"Geros naujienos! Sis failas su pasirinktu duomenu kiekiu jau yra sugeneruotas kompiuteryje ("<<failo_vardas<<")."<<endl;
+        return;
+    }
+    Tikrinti.close();
 
     auto pradzia=std::chrono::high_resolution_clock::now(); //laikas pradedamas skaiciuoti
 
