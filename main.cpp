@@ -4,7 +4,7 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas5.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas6.cpp -o studentai.exe; .\studentai.exe
 
 #include <iostream>
 #include <string>
@@ -13,6 +13,8 @@
 #include <algorithm> //įvedame šitą, kai pradedame su mediana dirbti, nes reikia sort iš eilės 
 #include <limits>
 #include <random>
+#include <fstream>
+#include <sstream> //istringstream eilutei skaidyti 
 
 using std::cout;
 using std::cin;
@@ -39,6 +41,7 @@ struct Studentas{
 
 Studentas Stud_iv();
 Studentas Stud_iv_atsitiktinai();
+void Skaityti_faila(vector <Studentas> &Grupe); //studentai nuskaitomi is failo ir pridedami i Grupe
 float Rask_mediana(vector <int> paz);
 
 int main()
@@ -49,10 +52,11 @@ int main()
         cout<<endl<<"MENIU (ivesta studentu: "<<Grupe.size()<<")"<<endl;
         cout<<"1 - ivesti studenta (pazymius rasyti ranka)"<<endl;
         cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
-        cout<<"3 - baigti ir parodyti rezultatus"<<endl;
+        cout<<"3 - nuskaityti studentus is failo"<<endl;
+        cout<<"4 - baigti ir parodyti rezultatus"<<endl;
         cout<<"Pasirinkimas: ";
-        while(!(cin>>meniu)||meniu<1||meniu>3){
-            cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1, 2 arba 3). Prasau bandykite dar karta: ";
+        while(!(cin>>meniu)||meniu<1||meniu>4){
+            cout<<"Duomuo neteisingai ivestas (galima ivesti tik 1, 2, 3 arba 4). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
         }
@@ -60,6 +64,8 @@ int main()
             Grupe.push_back(Stud_iv());
         else if(meniu==2)
             Grupe.push_back(Stud_iv_atsitiktinai());
+        else if(meniu==3)
+            Skaityti_faila(Grupe);
         else
             break;
     }
@@ -155,13 +161,13 @@ Studentas Stud_iv(){
 }
 
 Studentas Stud_iv_atsitiktinai(){
-    //mt19937 - atsitiktiniu skaiciu generatorius, random_device - duoda jam atsitiktine pradzia (seed).
-    //static - generatorius sukuriamas tik 1 karta (pirmo iskvietimo metu), veliau tik tesiamas.
+    //mt19937: atsitiktiniu skaiciu generatorius, random_device: duoda jam atsitiktine pradžią (seed).
+    //static: generatorius sukuriamas tik 1 kartą (pirmo iškvietimo metu), veliau tik tesiamas.
     //Be static kiekvienam studentui butu kuriamas naujas generatorius ir pazymiai galetu kartotis.
     static std::mt19937 gen(std::random_device{}());
 
-    //uniform_int_distribution - kiekvienas skaicius is intervalo gaunamas su vienoda tikimybe:
-    //kiek - kiek pazymiu sugeneruoti (nuo 0 iki 20), pazymys - vienas pazymys (nuo 1 iki 10).
+    //uniform_int_distribution:kiekvienas skaicius is intervalo gaunamas su vienoda tikimybe:
+    //kiek: kiek paz sugeneruoti (nuo 0 iki 20), pazymys=vienas pazymys (nuo 1 iki 10).
     std::uniform_int_distribution<int> kiek(0, 20), pazymys(1, 10);
 
     int n, laikinas_paz, sum=0;
@@ -171,11 +177,10 @@ Studentas Stud_iv_atsitiktinai(){
     cout<<"Vardas: "; cin>>Pirmas.vardas;
     cout<<"Pavarde: "; cin>>Pirmas.pavarde;
 
-    //Atsitiktinis pazymiu skaicius, todel n gali buti ir 0.
+    //Atsitiktinis paz sk, todėl n gali buti ir 0.
     n=kiek(gen);
     cout<<"Sugeneruoti pazymiai:";
 
-    //Kiekviena pazymi sugeneruojame, idedame i vektoriu, pridedame prie sumos ir parodome ekrane.
     for(int a=0; a<n; a++){
         laikinas_paz=pazymys(gen);
         Pirmas.paz.push_back(laikinas_paz);
@@ -183,20 +188,85 @@ Studentas Stud_iv_atsitiktinai(){
         cout<<" "<<laikinas_paz;
     }
 
-    //Egzamino pazymys generuojamas taip pat - nuo 1 iki 10.
+    //egz paž generuojamas nuo 1-10
     Pirmas.egz=pazymys(gen);
-    cout<<endl<<"Egzaminas: "<<Pirmas.egz<<endl;
+    cout<<endl<<"Egzamino rezultatas: "<<Pirmas.egz<<endl;
 
-    //Galutinis balas skaiciuojamas taip pat kaip Stud_iv funkcijoje.
+    //Gal bus daromas taip pat kaip Stud_iv funkcijoje.
     if(n!=0){
         Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
         mediana=Rask_mediana(Pirmas.paz);
         Pirmas.mediana=mediana*0.4+Pirmas.egz*0.6;
     }
-    //Jei sugeneruota 0 pazymiu, vidurkio ir medianos skaiciuoti negalima, todel galutinis=0.6*egz.
     else{
         Pirmas.galutinis=Pirmas.egz*0.6;
         Pirmas.mediana=Pirmas.egz*0.6;
     }
     return Pirmas;
+}
+
+void Skaityti_faila(vector <Studentas> &Grupe){
+    string failo_vardas;
+    std::ifstream F;
+    //jei failo nera, galima bandyti dar karta arba grizti i meniu
+    while(true){
+        cout<<"Iveskite failo varda (pvz. kursiokai.txt): ";
+        cin>>failo_vardas;
+        F.open(failo_vardas);
+        if(F)
+            break;
+        F.clear();
+        int toliau;
+        cout<<"Failo '"<<failo_vardas<<"' ,deja, nepavyko atidaryti. Bandyti dar karta (1) ar grizti i meniu (2)? ";
+        while(!(cin>>toliau)||(toliau!=1&&toliau!=2)){
+            cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1 arba 2). Prasau bandykite dar karta: ";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(),'\n');
+        }
+        if(toliau==2)
+            return;
+    }
+
+    string eilute;
+    getline(F, eilute); //pirma eilute yra anstraste, todėl ją galima praleisti. 
+    int nuskaityta=0;
+    while(getline(F, eilute)){
+        std::istringstream E(eilute);
+        Studentas Pirmas;
+        if(!(E>>Pirmas.vardas>>Pirmas.pavarde)) //tuscia eilute - praleidziam
+            continue;
+        string zodis;
+        while(E>>zodis){
+            std::istringstream sk(zodis);
+            int laikinas_paz;
+            char liko;
+            //tinka tik sveikasis skaicius nuo 1 iki 10 (duh)
+            if(sk>>laikinas_paz&&!(sk>>liko)&&laikinas_paz>=1&&laikinas_paz<=10)
+                Pirmas.paz.push_back(laikinas_paz);
+            else
+                cout<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": netinkamas pazymys '"<<zodis<<"' praleistas."<<endl;
+        }
+        if(Pirmas.paz.empty()){
+            cout<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": nera pazymiu, studentas praleistas."<<endl;
+            continue;
+        }
+        //paskutinis skaicius eiluteje yra egzaminas, o likę nd
+        Pirmas.egz=Pirmas.paz.back();
+        Pirmas.paz.pop_back();
+        int n=Pirmas.paz.size(), sum=0;
+        for(int p:Pirmas.paz)
+            sum+=p;
+        if(n!=0){
+            Pirmas.galutinis=double(sum)/double(n)*0.4+Pirmas.egz*0.6;
+            Pirmas.mediana=Rask_mediana(Pirmas.paz)*0.4+Pirmas.egz*0.6;
+        }
+        else{
+            Pirmas.galutinis=Pirmas.egz*0.6;
+            Pirmas.mediana=Pirmas.egz*0.6;
+        }
+        Grupe.push_back(Pirmas);
+        nuskaityta++;
+    }
+    F.close();
+    cout<<"Is failo nuskaityta studentu: "<<nuskaityta<<endl;
 }
