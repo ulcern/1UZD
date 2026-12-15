@@ -4,7 +4,9 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//g++ -std=c++17 -Wall Kodas9.cpp -o studentai.exe; .\studentai.exe
+//g++ -std=c++17 -Wall Kodas10.cpp -o studentai.exe; .\studentai.exe
+
+//Čia Kodas10 dirbu su result output.
 
 #include <iostream>
 #include <string>
@@ -95,26 +97,26 @@ int main()
         sort(Grupe.begin(), Grupe.end(), Pagal_pavarde);
     //3 - nerikiuojam, studentai lieka tokia tvarka, kokia buvo ivesti
     if(spr=="vidurki"){
-        cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
+        cout<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<endl;
         for(int i=0; i<50; i++){
             cout<<"-";
         }
     }
     else if(spr=="mediana"){
-        cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
+        cout<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
         for(int i=0; i<50; i++){
             cout<<"-";
         }
     }
     else{ //abu
-        cout<<setw(12)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
+        cout<<setw(20)<<left<<"Vardas"<<setw(20)<<left<<"Pavarde"<<setw(18)<<left<<"Galutinis (Vid.)"<<setw(18)<<left<<"Galutinis (Med.)"<<endl;
         for(int i=0; i<68; i++){
             cout<<"-";
         }
     }
     cout<<endl;
     for(auto Past:Grupe){
-        cout<<setw(12)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
+        cout<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
         if(spr=="vidurki"||spr=="abu")
             cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis;
         if(spr=="mediana"||spr=="abu")
