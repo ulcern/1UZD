@@ -14,12 +14,15 @@
 #include "skaiciavimai.h"
 #include "failai.h"
 
-int main()
+//v0.3: visa programa (meniu) yra šablonas. Konteineris yra vector<Studentas> arba list<Studentas>,
+//todėl tas pats kodas veikia su abiem konteineriais. konteinerio_pav - "vector" arba "list" (tik išvedimui).
+template <typename Konteineris>
+void Programa(string konteinerio_pav)
 {
-    vector <Studentas> Grupe;
+    Konteineris Grupe;
     int meniu;
     while(true){
-        cout<<endl<<"MENIU (ivesta studentu: "<<Grupe.size()<<")"<<endl;
+        cout<<endl<<"MENIU ("<<konteinerio_pav<<", ivesta studentu: "<<Grupe.size()<<")"<<endl;
         cout<<"1 - ivesti studenta (pazymius rasyti ranka)"<<endl;
         cout<<"2 - ivesti studenta (pazymius sugeneruoti)"<<endl;
         cout<<"3 - nuskaityti studentus is failo"<<endl;
@@ -92,7 +95,7 @@ int main()
             for(int k=0; k<KARTAI; k++){
                 cout<<endl<<k+1<<" iteracija:"<<endl;
                 for(size_t i=0; i<dydziai.size(); i++){
-                    Laikai L=Testuoti_faila<vector <Studentas>>(dydziai[i], rikiuoti);
+                    Laikai L=Testuoti_faila<Konteineris>(dydziai[i], rikiuoti);
                     sumos[i].skaitymas+=L.skaitymas;
                     sumos[i].rikiavimas+=L.rikiavimas;
                     sumos[i].dalijimas+=L.dalijimas;
@@ -103,7 +106,7 @@ int main()
             //Vidurkių lentelė pirma surašoma į buferį T, tada parodoma ekrane ir įrašoma į testavimo_rezultatai.txt
             //(kaip pernai Testavimas.txt - lieka testavimo įrodymas ir lengva perkelti į README.md).
             std::stringstream T;
-            T<<"VIDURKIAI IS "<<KARTAI<<" ITERACIJU (s), rikiavimo pasirinkimas: "<<rikiuoti<<endl;
+            T<<"VIDURKIAI IS "<<KARTAI<<" ITERACIJU (s), konteineris: "<<konteinerio_pav<<", rikiavimo pasirinkimas: "<<rikiuoti<<endl;
             T<<setw(12)<<left<<"Irasu"<<setw(12)<<left<<"Skaitymas"<<setw(12)<<left<<"Rikiavimas"<<setw(12)<<left<<"Dalijimas"
              <<setw(14)<<left<<"Vargsiukai"<<setw(14)<<left<<"Kietiakiai"<<"Is viso"<<endl;
             for(size_t i=0; i<dydziai.size(); i++){
@@ -117,21 +120,23 @@ int main()
                  <<setw(12)<<left<<S.dalijimas/KARTAI<<setw(14)<<left<<S.vargsiukai/KARTAI<<setw(14)<<left<<S.kietiakiai/KARTAI<<viso/KARTAI<<endl;
             }
             cout<<endl<<T.str();
-            std::ofstream R("testavimo_rezultatai.txt");
+            //v0.3: kiekvienam konteineriui atskiras failas, kad vector ir list rezultatai neužsirašytų vieni ant kitų.
+            string rez_failas="testavimo_rezultatai_"+konteinerio_pav+".txt";
+            std::ofstream R(rez_failas);
             if(R){
                 R<<T.str();
                 R.close();
-                cout<<"Vidurkiai irasyti i faila testavimo_rezultatai.txt"<<endl;
+                cout<<"Vidurkiai irasyti i faila "<<rez_failas<<endl;
             }
             else
-                cout<<"Nepavyko sukurti failo testavimo_rezultatai.txt"<<endl;
+                cout<<"Nepavyko sukurti failo "<<rez_failas<<endl;
         }
         else
             break;
     }
     if(Grupe.empty()){
         cout<<"Nebuvo ivesta nei vieno studento."<<endl;
-        return 0;
+        return;
     }
     string spr; //pasirinkimas: vidurki, mediana arba abu
     cout<<"Ka man isvesti: galutini vidurki/mediana/abu? ";
@@ -193,5 +198,22 @@ int main()
         Rasyti_faila(Grupe, spr, "rezultatai.txt"); //tie patys rezultatai įrašomi ir į failą
 
     //Studentų dalijimas į vargsiukus ir kietiakius daromas tik per meniu 6.
+}
+
+int main()
+{
+    //v0.3: naudotojas pasirenka konteinerį, ir visa programa veikia su juo.
+    int konteineris;
+    cout<<"Kuri konteineri naudoti: vector (1) ar list (2)? ";
+    while(!(cin>>konteineris)||(konteineris!=1&&konteineris!=2)){
+        Tikrinti_pabaiga();
+        cout<<"Skaicius neteisingai ivestas (galima ivesti tik 1 arba 2). Prasau bandykite dar karta: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');
+    }
+    if(konteineris==1)
+        Programa<vector <Studentas>>("vector");
+    else
+        Programa<list <Studentas>>("list");
     return 0;
 }
