@@ -116,7 +116,7 @@ void Programa(string konteinerio_pav)
             for(int k=0; k<KARTAI; k++){
                 cout<<endl<<k+1<<" iteracija:"<<endl;
                 for(size_t i=0; i<dydziai.size(); i++){
-                    Laikai L=Testuoti_faila<Konteineris>(dydziai[i], rikiuoti);
+                    Laikai L=Testuoti_faila<Konteineris>(dydziai[i], rikiuoti, 1); //kol kas visada 1 strategija
                     sumos[i].skaitymas+=L.skaitymas;
                     sumos[i].rikiavimas+=L.rikiavimas;
                     sumos[i].dalijimas+=L.dalijimas;

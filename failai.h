@@ -146,9 +146,10 @@ void Rasyti_faila(const Konteineris &Grupe, string spr, string failo_vardas){
 //Kiekvienas žingsnis matuojamas atskirai, laikai grąžinami struktūroje Laikai.
 //Jei failo nėra, grąžinami nuliai (L.skaitymas==0).
 //v0.3: šablonas - Konteineris yra vector<Studentas> arba list<Studentas>.
-//Kviečiama taip: Testuoti_faila<vector <Studentas>>(kiekis, rikiuoti), nes tipo iš argumentų nustatyti negalima.
+//Kviečiama taip: Testuoti_faila<vector <Studentas>>(kiekis, rikiuoti, strategija), nes tipo iš argumentų nustatyti negalima.
+//v1.0: strategija - kuria strategija (1-3) dalijami studentai.
 template <typename Konteineris>
-Laikai Testuoti_faila(int kiekis, int rikiuoti){
+Laikai Testuoti_faila(int kiekis, int rikiuoti, int strategija){
     using namespace std::chrono;
     Laikai L;
     string failo_vardas="studentai"+std::to_string(kiekis)+".txt";
@@ -171,11 +172,18 @@ Laikai Testuoti_faila(int kiekis, int rikiuoti){
     L.rikiavimas=duration<double>(high_resolution_clock::now()-pradzia).count();
     cout<<kiekis<<" irasu rikiavimo laikas: "<<fixed<<setprecision(6)<<L.rikiavimas<<" s"<<endl;
 
-    //3. studentų dalijimas į dvi grupes
+    //3. studentų dalijimas į dvi grupes pasirinkta strategija
     pradzia=high_resolution_clock::now();
-    Strategija1(Grupe, vargsiukai, kietiakiai);
+    if(strategija==1)
+        Strategija1(Grupe, vargsiukai, kietiakiai);
+    else
+        Strategija2(Grupe, vargsiukai);
     L.dalijimas=duration<double>(high_resolution_clock::now()-pradzia).count();
-    cout<<kiekis<<" irasu dalijimo i dvi grupes laikas: "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
+    cout<<kiekis<<" irasu dalijimo i dvi grupes laikas ("<<strategija<<" strategija): "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
+
+    //Po 2-3 strategijų Grupe lieka tik kietiakiai, todėl jie tiesiog perkeliami (swap - O(1), nieko nekopijuoja).
+    if(strategija!=1)
+        kietiakiai.swap(Grupe);
 
     //4. vargsiukų išvedimas į failą
     pradzia=high_resolution_clock::now();
