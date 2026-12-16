@@ -104,6 +104,18 @@ void Programa(string konteinerio_pav)
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }
+            //v1.0: dalijimo strategijos pasirinkimas
+            int strategija;
+            cout<<"Kuria strategija dalinti?"<<endl;
+            cout<<"1 - kopijuoti i du naujus konteinerius (vargsiukai ir kietiakiai)"<<endl;
+            cout<<"2 - surikiuoti pagal bala, vargsiukus perkelti i nauja konteineri ir istrinti is galo"<<endl;
+            cout<<"Pasirinkimas: ";
+            while(!(cin>>strategija)||strategija<1||strategija>2){
+                Tikrinti_pabaiga();
+                cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 2). Prasau bandykite dar karta: ";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(),'\n');
+            }
             //Kaip pernai: parametras klausiamas tik kartą, o tada failai testuojami KARTAI kartų be jokių klausimų.
             //Testuojama tik su jau sukurtais failais (meniu 5), todėl kiekvieną kartą duomenys tie patys.
             const int KARTAI=3;
@@ -116,7 +128,7 @@ void Programa(string konteinerio_pav)
             for(int k=0; k<KARTAI; k++){
                 cout<<endl<<k+1<<" iteracija:"<<endl;
                 for(size_t i=0; i<dydziai.size(); i++){
-                    Laikai L=Testuoti_faila<Konteineris>(dydziai[i], rikiuoti, 1); //kol kas visada 1 strategija
+                    Laikai L=Testuoti_faila<Konteineris>(dydziai[i], rikiuoti, strategija);
                     sumos[i].skaitymas+=L.skaitymas;
                     sumos[i].rikiavimas+=L.rikiavimas;
                     sumos[i].dalijimas+=L.dalijimas;
@@ -127,7 +139,7 @@ void Programa(string konteinerio_pav)
             //Vidurkių lentelė pirma surašoma į buferį T, tada parodoma ekrane ir įrašoma į testavimo_rezultatai.txt
             //(kaip pernai Testavimas.txt - lieka testavimo įrodymas ir lengva perkelti į README.md).
             std::stringstream T;
-            T<<"VIDURKIAI IS "<<KARTAI<<" ITERACIJU (s), konteineris: "<<konteinerio_pav<<", rikiavimo pasirinkimas: "<<rikiuoti<<endl;
+            T<<"VIDURKIAI IS "<<KARTAI<<" ITERACIJU (s), konteineris: "<<konteinerio_pav<<", rikiavimo pasirinkimas: "<<rikiuoti<<", strategija: "<<strategija<<endl;
             T<<setw(12)<<left<<"Irasu"<<setw(12)<<left<<"Skaitymas"<<setw(12)<<left<<"Rikiavimas"<<setw(12)<<left<<"Dalijimas"
              <<setw(14)<<left<<"Vargsiukai"<<setw(14)<<left<<"Kietiakiai"<<"Is viso"<<endl;
             for(size_t i=0; i<dydziai.size(); i++){

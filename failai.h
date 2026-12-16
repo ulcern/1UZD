@@ -181,6 +181,10 @@ Laikai Testuoti_faila(int kiekis, int rikiuoti, int strategija){
     L.dalijimas=duration<double>(high_resolution_clock::now()-pradzia).count();
     cout<<kiekis<<" irasu dalijimo i dvi grupes laikas ("<<strategija<<" strategija): "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
 
+    //Atminties palyginimas: 1 strategija - kiekvienas studentas laikomas 2 kartus (Grupe + viena grupė),
+    //kitos strategijos - 1 kartą (Grupe liko kietiakiai + vargsiukai).
+    cout<<"Studentu objektu atmintyje po dalijimo: "<<Grupe.size()+vargsiukai.size()+kietiakiai.size()<<endl;
+
     //Po 2-3 strategijų Grupe lieka tik kietiakiai, todėl jie tiesiog perkeliami (swap - O(1), nieko nekopijuoja).
     if(strategija!=1)
         kietiakiai.swap(Grupe);
