@@ -72,3 +72,7 @@ studentai*.txt
 vargsiukai*.txt
 kietiakiai*.txt
 rezultatai.txt
+
+#Kad nebūtų IDE jeigu neveikia ištrink pls
+.vscode/
+.vs/
