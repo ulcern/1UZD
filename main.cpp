@@ -4,10 +4,12 @@
 //Kai testuoju ar kodas veikia:
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
-//v0.2 refaktoringas: kodas išskaidytas į kelis .h ir .cpp failus, todėl kompiliuojami visi .cpp:
+
+//čia v3:  kodui eksperimentuoti bandyk paleisti šitą:
 //g++ -std=c++17 -O2 -Wall main.cpp ivedimas.cpp skaiciavimai.cpp failai.cpp -o studentai.exe; .\studentai.exe
 
-//Čia v0.2 paimu kodą iš v0.1 ir dirbu iš naujo su tuo ką turiu taigi, Kodas12.cpp tampa Kodas1.cpp, nes naujame folder dirbu su juo
+// .\studentai.exe
+
 
 #include "Studentas.h"
 #include "ivedimas.h"
