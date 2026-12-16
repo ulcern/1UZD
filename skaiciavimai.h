@@ -13,11 +13,11 @@ bool Pagal_galutini(const Studentas &a, const Studentas &b); //rikiavimui pagal 
 void Rikiuoti(vector <Studentas> &Grupe, int rikiuoti);
 void Rikiuoti(list <Studentas> &Grupe, int rikiuoti);
 
-//v0.3: template: tas pats kodas veikia ir su vector<Studentas>, ir su list<Studentas>.
-//Šablonų kodas turi būti antraštėje (.h), nes kompiliatorius funkciją sukuria tik pamatęs, su kokiu tipu ji kviečiama.
-//Studentai padalijami i 2 grupes kaip ir su v02. Grupe perduodama per const &, todėl ji nekopijuojama ir nepakeičiama.
+
+//1 strategija (tokia buvo v0.1-v0.3): bendras konteineris studentai<kiekis> nekeičiamas, studentai NUKOPIJUOJAMI į du naujus.
+//Tas pats studentas atmintyje yra du kartus (Grupe + vargsiukai arba kietiakiai), todėl atminties reikia apie 2 kartus daugiau.
 template <typename Konteineris>
-void Padalinti(const Konteineris &Grupe, Konteineris &vargsiukai, Konteineris &kietiakiai){
+void Strategija1(const Konteineris &Grupe, Konteineris &vargsiukai, Konteineris &kietiakiai){
     for(const auto &S:Grupe){
         if(S.galutinis<5.0)
             vargsiukai.push_back(S);
@@ -25,3 +25,4 @@ void Padalinti(const Konteineris &Grupe, Konteineris &vargsiukai, Konteineris &k
             kietiakiai.push_back(S);
     }
 }
+

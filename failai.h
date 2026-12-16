@@ -2,7 +2,7 @@
 #pragma once
 #include "Studentas.h"
 #include "ivedimas.h" //Tikrinti_pabaiga
-#include "skaiciavimai.h" //Skaiciuoti_galutini, Rikiuoti, Padalinti
+#include "skaiciavimai.h" //Skaiciuoti_galutini, Rikiuoti, Strategija1-3
 
 void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
 
@@ -173,7 +173,7 @@ Laikai Testuoti_faila(int kiekis, int rikiuoti){
 
     //3. studentų dalijimas į dvi grupes
     pradzia=high_resolution_clock::now();
-    Padalinti(Grupe, vargsiukai, kietiakiai);
+    Strategija1(Grupe, vargsiukai, kietiakiai);
     L.dalijimas=duration<double>(high_resolution_clock::now()-pradzia).count();
     cout<<kiekis<<" irasu dalijimo i dvi grupes laikas: "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
 
