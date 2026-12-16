@@ -1,1 +1,5 @@
-
+cmake_minimum_required(VERSION 3.10)
+project(Dirbu)
+include_directories(Include)
+file(GLOB SOURCES "sc/*.cpp")
+add_executable(Dirbu ${SOURCES})
