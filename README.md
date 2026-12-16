@@ -1,5 +1,21 @@
 <pre>
-1.1. Lentelė. Vector ir list efektyvumo tyrimas 1 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
+  Releas'ai:
+  v0.1: studentų pažymių vidurkių bei medianų skaičiavimai iš ranka įvestų arba atsitiktinai sugeneruotų duomenų, kurie taip pat gali būti nuskaitomi iš failo turimo failo;
+  v0.2: didelių (1000-10000000 duomenų įrašų) failų generavimas, studentų dalijimas į vargšiukus ir kietiakus, refaktoringas (į .h ir .cpp suskirsčiau), spartos matavimai;
+  v0.3 pre-release: testavimas, ar vektoriai, ar list greičiau veikia atliekant aukščiau parašytas užduotis. Sukurti šablonai, egzistuoja konteinerių spartos palyginimas, objektų adresai atmintyje;
+  v1.0 trijų strategijų tikrinimas duomenų struktūros skaidymui.
+
+Efektyvumo tyrimas:
+  Atlikti 6 tyrimo paleidimai (kiekvienai iš trijų strategijų ir kiekvienam iš dviejų konteinerių) su tais pačiais anksčiau (v0.2) sugeneruotais failais, rikiuojant pagal vardą. Lentelėse yra kiekvieno programos etapo vidutinis
+  laikas (iš 3 iteracijų). Svarbiausios yra 1.3 2.3 ir 3.3 lentelės (dalijimas į dvi kategorijas).
+  
+Testavimo sistemos parametrai:
+  Processor:	AMD Ryzen 5 5600H with Radeon Graphics (3.30 GHz)
+  Installed RAM:	32.0 GB (27.9 GB usable)
+  Storage:	477 GB ĮRAŠYTI: SSD ar HDD
+  System Type:	64-bit operating system, x64-based processor
+
+1.1 Lentelė. Vector ir list efektyvumo tyrimas 1 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
 ------------------------------------------------------------------------------------------------------------
 |                               |                               Failo dydis                                |
 |                               |--------------------------------------------------------------------------|
@@ -130,6 +146,77 @@
 |     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
 |               |     List      |  0.025272 s  |  0.083538 s  |  0.652264 s  |  7.579693 s  | 77.192109 s  |
 ------------------------------------------------------------------------------------------------------------
-  </pre>
+
+3.1 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.011981 s  |  0.028448 s  |  0.238713 s  |  2.159692 s  | 21.938837 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.002870 s  |  0.030218 s  |  0.231353 s  |  2.294984 s  | 22.004178 s  |
+------------------------------------------------------------------------------------------------------------
+
+3.2 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis duomenų rikiavimo (pagal vardą) greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.000450 s  |  0.006001 s  |  0.085343 s  |  1.056844 s  | 12.951062 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.000133 s  |  0.002113 s  |  0.028794 s  |  0.393362 s  |  4.657078 s  |
+------------------------------------------------------------------------------------------------------------
+
+3.3 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis duomenų dalijimo į dvi kategorijas greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.000183 s  |  0.001076 s  |  0.009638 s  |  0.096804 s  |  1.020235 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.000257 s  |  0.001774 s  |  0.027330 s  |  0.293903 s  |  2.980937 s  |
+------------------------------------------------------------------------------------------------------------
+
+3.4 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis duomenų įrašymo į vargšiukų failą greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.002630 s  |  0.009302 s  |  0.069970 s  |  0.552389 s  |  5.482376 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.002300 s  |  0.008580 s  |  0.074885 s  |  0.598671 s  |  5.811934 s  |
+------------------------------------------------------------------------------------------------------------
+
+3.5 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis duomenų įrašymo į kietiakų failą greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.002889 s  |  0.012448 s  |  0.097180 s  |  0.806784 s  |  7.842006 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.003315 s  |  0.013665 s  |  0.092472 s  |  0.856345 s  |  8.416583 s  |
+------------------------------------------------------------------------------------------------------------
+
+3.6 Lentelė. Vector ir list efektyvumo tyrimas 3 strategija - vidutinis viso testo (visi žingsniai kartu) greitis (vidurkiai iš 3 iteracijų)
+------------------------------------------------------------------------------------------------------------
+|                               |                               Failo dydis                                |
+|                               |--------------------------------------------------------------------------|
+|                               |     1000     |    10000     |    100000    |   1000000    |   10000000   |
+|-------------------------------|--------------|--------------|--------------|--------------|--------------|
+|    Duomenų    |    Vector     |  0.018132 s  |  0.057276 s  |  0.500844 s  |  4.672512 s  | 49.234516 s  |
+|     tipas     |---------------|--------------|--------------|--------------|--------------|--------------|
+|               |     List      |  0.008875 s  |  0.056350 s  |  0.454835 s  |  4.437266 s  | 43.870710 s  |
+------------------------------------------------------------------------------------------------------------
 
 
+Išvados:
+1. Rikiavimo etape galima pastebėti reikšmingus skirtumus tarp vektors and lists: lists yra rikiuojamni apie 3 kartus greičiau.
+2. 1 strategija naudoja 2 kartus daugiau atminties, o 2 strategija yra lėčiausia, nes du kartus rikiuoja.
+3. 3 versija yra pati greičiausia iš visų
+
+</pre>

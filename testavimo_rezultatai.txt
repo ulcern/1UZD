@@ -30,3 +30,19 @@ Irasu       Skaitymas   Rikiavimas  Dalijimas   Vargsiukai    Kietiakiai    Is v
 1000000     3.045575    0.452717    2.032746    0.889142      1.159512      7.579693
 10000000    28.071081   4.973178    25.992166   6.728779      11.426905     77.192109
 
+VIDURKIAI IS 3 ITERACIJU (s), konteineris: vector, rikiavimo pasirinkimas: 1, strategija: 3
+Irasu       Skaitymas   Rikiavimas  Dalijimas   Vargsiukai    Kietiakiai    Is viso
+1000        0.011981    0.000450    0.000183    0.002630      0.002889      0.018132
+10000       0.028448    0.006001    0.001076    0.009302      0.012448      0.057276
+100000      0.238713    0.085343    0.009638    0.069970      0.097180      0.500844
+1000000     2.159692    1.056844    0.096804    0.552389      0.806784      4.672512
+10000000    21.938837   12.951062   1.020235    5.482376      7.842006      49.234516
+
+VIDURKIAI IS 3 ITERACIJU (s), konteineris: list, rikiavimo pasirinkimas: 1, strategija: 3
+Irasu       Skaitymas   Rikiavimas  Dalijimas   Vargsiukai    Kietiakiai    Is viso
+1000        0.002870    0.000133    0.000257    0.002300      0.003315      0.008875
+10000       0.030218    0.002113    0.001774    0.008580      0.013665      0.056350
+100000      0.231353    0.028794    0.027330    0.074885      0.092472      0.454835
+1000000     2.294984    0.393362    0.293903    0.598671      0.856345      4.437266
+10000000    22.004178   4.657078    2.980937    5.811934      8.416583      43.870710
+
