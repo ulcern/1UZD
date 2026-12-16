@@ -20,7 +20,7 @@ Efektyvumo tyrimas:
 Testavimo sistemos parametrai:
   Processor:	AMD Ryzen 5 5600H with Radeon Graphics (3.30 GHz)
   Installed RAM:	32.0 GB (27.9 GB usable)
-  Storage:	477 GB ĮRAŠYTI: SSD ar HDD
+  Storage:	477 GB ĮRAŠYTI: SSD
   System Type:	64-bit operating system, x64-based processor
 
 1.1 Lentelė. Vector ir list efektyvumo tyrimas 1 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
