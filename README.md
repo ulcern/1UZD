@@ -4,7 +4,15 @@
   v0.2: didelių (1000-10000000 duomenų įrašų) failų generavimas, studentų dalijimas į vargšiukus ir kietiakus, refaktoringas (į .h ir .cpp suskirsčiau), spartos matavimai;
   v0.3 pre-release: testavimas, ar vektoriai, ar list greičiau veikia atliekant aukščiau parašytas užduotis. Sukurti šablonai, egzistuoja konteinerių spartos palyginimas, objektų adresai atmintyje;
   v1.0 trijų strategijų tikrinimas duomenų struktūros skaidymui.
+  
+Naudojimo instrukcija:
+  1. Atsisiųsti iš GitHub package v1.0 išleistą (released)
+  2. Un-zip failus (Extract All arba copy paste juos į kitą folder
+  3. Atsisiųsti CMake versiją 3.10 arba naujesnę aš atsisiunčiau iš binary distributions šitą versiją 	cmake-4.5.1-windows-x86_64.msi
+  4. Paleisti run.bat failą iš atsisiųsto GitHub package.
+  5. Jei pasirinksite programą testuoti su kursiokai.txt failu, reikia rašyti jo pavadinimą be kabučių, kad programa jį atidarytų.
 
+  
 Efektyvumo tyrimas:
   Atlikti 6 tyrimo paleidimai (kiekvienai iš trijų strategijų ir kiekvienam iš dviejų konteinerių) su tais pačiais anksčiau (v0.2) sugeneruotais failais, rikiuojant pagal vardą. Lentelėse yra kiekvieno programos etapo vidutinis
   laikas (iš 3 iteracijų). Svarbiausios yra 1.3 2.3 ir 3.3 lentelės (dalijimas į dvi kategorijas).
