@@ -1,5 +1,4 @@
 #include "skaiciavimai.h"
-
 //sort naudoja šias funkcijas 2 stud. palyginti: true, jei a turi eiti pries b.
 //Jei vardai vienodi, lyginamos pavardes (ir atvirkščiai).
 bool Pagal_varda(const Studentas &a, const Studentas &b){
@@ -7,7 +6,6 @@ bool Pagal_varda(const Studentas &a, const Studentas &b){
         return a.vardas<b.vardas;
     return a.pavarde<b.pavarde;
 }
-
 bool Pagal_pavarde(const Studentas &a, const Studentas &b){
     if(a.pavarde!=b.pavarde)
         return a.pavarde<b.pavarde;
@@ -62,4 +60,17 @@ void Skaiciuoti_galutini(Studentas &S){
         sum+=p;
     S.galutinis=double(sum)/double(S.paz.size())*0.4+S.egz*0.6;
     S.mediana=Rask_mediana(S.paz)*0.4+S.egz*0.6;
+}
+
+//v1.0: 2 strategijai. true, jei a balas didesnis, nes geriausi studentai yra pradžioje, vargsiukai, o gale.
+bool Pagal_galutini_mazejant(const Studentas &a, const Studentas &b){
+    return a.galutinis>b.galutinis;
+}
+//vector - std::sort, list - list::sort() (kaip ir Rikiuoti).
+void Rikiuoti_mazejant(vector <Studentas> &Grupe){
+    sort(Grupe.begin(), Grupe.end(), Pagal_galutini_mazejant);
+}
+
+void Rikiuoti_mazejant(list <Studentas> &Grupe){
+    Grupe.sort(Pagal_galutini_mazejant);
 }

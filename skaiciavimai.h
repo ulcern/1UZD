@@ -1,7 +1,6 @@
 //Mediana, palyginimo funkcijos rikiavimui ir dalijimas į dvi grupes.
 #pragma once
 #include "Studentas.h"
-
 float Rask_mediana(vector <int> paz);
 void Skaiciuoti_galutini(Studentas &S); //apskaičiuoja galutinį balą su vidurkiu ir su mediana
 bool Pagal_varda(const Studentas &a, const Studentas &b); //rikiavimui pagal vardą
@@ -12,7 +11,10 @@ bool Pagal_galutini(const Studentas &a, const Studentas &b); //rikiavimui pagal 
 //o list turi savo nario funkciją list::sort().
 void Rikiuoti(vector <Studentas> &Grupe, int rikiuoti);
 void Rikiuoti(list <Studentas> &Grupe, int rikiuoti);
-
+//v1.0: 2 strategijai yra rikiavimas pagal galutinį balą mažėjančiai (geriausi pradžioje, vargsiukai gale).
+bool Pagal_galutini_mazejant(const Studentas &a, const Studentas &b);
+void Rikiuoti_mazejant(vector <Studentas> &Grupe);
+void Rikiuoti_mazejant(list <Studentas> &Grupe);
 
 //1 strategija (tokia buvo v0.1-v0.3): bendras konteineris studentai<kiekis> nekeičiamas, studentai NUKOPIJUOJAMI į du naujus.
 //Tas pats studentas atmintyje yra du kartus (Grupe + vargsiukai arba kietiakiai), todėl atminties reikia apie 2 kartus daugiau.
@@ -26,3 +28,15 @@ void Strategija1(const Konteineris &Grupe, Konteineris &vargsiukai, Konteineris 
     }
 }
 
+//2 strategija: sukursiu tik 1 naują konteinerį (vargsiukai).
+//1. Studentai surikiuojami pagal galutinį balą mažėjančiai, todėl visi vargsiukai atsiduria !!!GALE. Tuomet 
+//vargsiukai imami iš galo: perkeliami į vargsiukai ir ištrinami su pop_back().
+//Grupe lieka tik kietiakiai, kiekvienas studentas atmintyje tik vieną kartą.
+template <typename Konteineris>
+void Strategija2(Konteineris &Grupe, Konteineris &vargsiukai){
+    Rikiuoti_mazejant(Grupe);
+    while(!Grupe.empty()&&Grupe.back().galutinis<5.0){
+        vargsiukai.push_back(std::move(Grupe.back())); //move - studentas nekopijuojamas, o perkeliamas
+        Grupe.pop_back(); //ištrinamas paskutinis
+    }
+}
