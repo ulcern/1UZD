@@ -32,11 +32,14 @@ void Strategija1(const Konteineris &Grupe, Konteineris &vargsiukai, Konteineris 
 //1. Studentai surikiuojami pagal galutinį balą mažėjančiai, todėl visi vargsiukai atsiduria !!!GALE. Tuomet 
 //vargsiukai imami iš galo: perkeliami į vargsiukai ir ištrinami su pop_back().
 //Grupe lieka tik kietiakiai, kiekvienas studentas atmintyje tik vieną kartą.
+//Pabaigoje abi grupės vėl surikiuojamos pagal naudotojo pasirinkimą, nes rikiavimas pagal balą tvarką pakeitė.
 template <typename Konteineris>
-void Strategija2(Konteineris &Grupe, Konteineris &vargsiukai){
+void Strategija2(Konteineris &Grupe, Konteineris &vargsiukai, int rikiuoti){
     Rikiuoti_mazejant(Grupe);
     while(!Grupe.empty()&&Grupe.back().galutinis<5.0){
         vargsiukai.push_back(std::move(Grupe.back())); //move - studentas nekopijuojamas, o perkeliamas
         Grupe.pop_back(); //ištrinamas paskutinis
     }
+    Rikiuoti(Grupe, rikiuoti); //grąžinama naudotojo pasirinkta tvarka
+    Rikiuoti(vargsiukai, rikiuoti);
 }

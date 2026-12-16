@@ -177,7 +177,7 @@ Laikai Testuoti_faila(int kiekis, int rikiuoti, int strategija){
     if(strategija==1)
         Strategija1(Grupe, vargsiukai, kietiakiai);
     else
-        Strategija2(Grupe, vargsiukai);
+        Strategija2(Grupe, vargsiukai, rikiuoti);
     L.dalijimas=duration<double>(high_resolution_clock::now()-pradzia).count();
     cout<<kiekis<<" irasu dalijimo i dvi grupes laikas ("<<strategija<<" strategija): "<<fixed<<setprecision(6)<<L.dalijimas<<" s"<<endl;
 
