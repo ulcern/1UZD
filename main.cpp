@@ -109,10 +109,11 @@ void Programa(string konteinerio_pav)
             cout<<"Kuria strategija dalinti?"<<endl;
             cout<<"1 - kopijuoti i du naujus konteinerius (vargsiukai ir kietiakiai)"<<endl;
             cout<<"2 - surikiuoti pagal bala, vargsiukus perkelti i nauja konteineri ir istrinti is galo"<<endl;
+            cout<<"3 - efektyvi: std::stable_partition + vienas erase"<<endl;
             cout<<"Pasirinkimas: ";
-            while(!(cin>>strategija)||strategija<1||strategija>2){
+            while(!(cin>>strategija)||strategija<1||strategija>3){
                 Tikrinti_pabaiga();
-                cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 2). Prasau bandykite dar karta: ";
+                cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 3). Prasau bandykite dar karta: ";
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(),'\n');
             }

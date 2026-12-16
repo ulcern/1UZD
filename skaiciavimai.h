@@ -16,6 +16,9 @@ bool Pagal_galutini_mazejant(const Studentas &a, const Studentas &b);
 void Rikiuoti_mazejant(vector <Studentas> &Grupe);
 void Rikiuoti_mazejant(list <Studentas> &Grupe);
 
+//v1.0: sąlyga, pagal kurią studentas yra kietiakas. Naudojama visuose algoritmuose (partition, remove_if...).
+inline bool Kietiakas(const Studentas &S){ return S.galutinis>=5.0; }
+
 //1 strategija (tokia buvo v0.1-v0.3): bendras konteineris studentai<kiekis> nekeičiamas, studentai NUKOPIJUOJAMI į du naujus.
 //Tas pats studentas atmintyje yra du kartus (Grupe + vargsiukai arba kietiakiai), todėl atminties reikia apie 2 kartus daugiau.
 template <typename Konteineris>
@@ -42,4 +45,16 @@ void Strategija2(Konteineris &Grupe, Konteineris &vargsiukai, int rikiuoti){
     }
     Rikiuoti(Grupe, rikiuoti); //grąžinama naudotojo pasirinkta tvarka
     Rikiuoti(vargsiukai, rikiuoti);
+}
+
+//3 strategija: 2 strategija (vienas naujas konteineris), bet vietoj rikiavimo ir trynimo po vieną - efektyvus algoritmas.
+//std::stable_partition perkelia kietiakius į pradžią, vargsiukus į galą ir grąžina ribą tarp jų.
+//"stable" - išlieka naudotojo pasirinktas rikiavimas (pagal vardą/pavardę) abiejose grupėse.
+//Tada vargsiukai perkeliami (move) į naują konteinerį ir iš Grupe ištrinami VIENU erase() kvietimu.
+//Veikia ir su vector, ir su list (stable_partition reikia tik dvikrypčių iteratorių).
+template <typename Konteineris>
+void Strategija3(Konteineris &Grupe, Konteineris &vargsiukai){
+    auto riba=std::stable_partition(Grupe.begin(), Grupe.end(), Kietiakas);
+    vargsiukai.assign(std::make_move_iterator(riba), std::make_move_iterator(Grupe.end()));
+    Grupe.erase(riba, Grupe.end());
 }

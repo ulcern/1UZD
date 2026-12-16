@@ -14,6 +14,7 @@
 #include <cstdlib> //exit(), kai baigiasi įvestis
 
 #include <list> //v0.3: antras konteineris palyginimui su vector
+#include <iterator> //v1.0: make_move_iterator
 
 using std::list;
 using std::cout;
