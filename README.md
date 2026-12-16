@@ -1,5 +1,5 @@
 <pre>
-1.1 Lentelė. Vector ir list efektyvumo tyrimas 1 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
+1.1. Lentelė. Vector ir list efektyvumo tyrimas 1 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
 ------------------------------------------------------------------------------------------------------------
 |                               |                               Failo dydis                                |
 |                               |--------------------------------------------------------------------------|
