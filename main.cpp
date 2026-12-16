@@ -141,16 +141,17 @@ void Programa(string konteinerio_pav)
                  <<setw(12)<<left<<S.dalijimas/KARTAI<<setw(14)<<left<<S.vargsiukai/KARTAI<<setw(14)<<left<<S.kietiakiai/KARTAI<<viso/KARTAI<<endl;
             }
             cout<<endl<<T.str();
-            //v0.3: kiekvienam konteineriui atskiras failas, kad vector ir list rezultatai neužsirašytų vieni ant kitų.
-            string rez_failas="testavimo_rezultatai_"+konteinerio_pav+".txt";
-            std::ofstream R(rez_failas);
+            //v0.3: vector ir list rezultatai rašomi į tą patį failą testavimo_rezultatai.txt.
+            //std::ios::app - nauja lentelė pridedama failo gale, todėl ankstesni rezultatai neištrinami.
+            //Lentelės antraštėje parašyta, kuris konteineris (vector ar list) buvo naudotas.
+            std::ofstream R("testavimo_rezultatai.txt", std::ios::app);
             if(R){
-                R<<T.str();
+                R<<T.str()<<endl;
                 R.close();
-                cout<<"Vidurkiai irasyti i faila "<<rez_failas<<endl;
+                cout<<"Vidurkiai prideti i faila testavimo_rezultatai.txt"<<endl;
             }
             else
-                cout<<"Nepavyko sukurti failo "<<rez_failas<<endl;
+                cout<<"Nepavyko atidaryti failo testavimo_rezultatai.txt"<<endl;
         }
         else
             break;
