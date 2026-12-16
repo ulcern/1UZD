@@ -1,3 +1,4 @@
+<pre>
 Testavimo sistemos parametrai:
   Processor:	AMD Ryzen 5 5600H with Radeon Graphics (3.30 GHz)
   Installed RAM:	32.0 GB (27.9 GB usable)
@@ -431,3 +432,4 @@ MENIU (list, ivesta studentu: 0)
 7 - parodyti visu studentu adresus atmintyje
 Pasirinkimas: 4
 Nebuvo ivesta nei vieno studento.
+</pre>
